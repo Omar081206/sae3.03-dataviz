@@ -30,6 +30,7 @@ venv/
 data/raw/**/*.zip
 data/raw/**/*.parquet
 data/raw/large/
+data/raw/dvf/
 
 # Builds
 dist/
