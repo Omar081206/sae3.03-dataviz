@@ -11,8 +11,18 @@ Concevoir des visualisations de données pour le web et une application interact
 | Omar | [@Omar081206](https://github.com/Omar081206) |
 | Magueye Ngom | [@MagueyeNGOM](https://github.com/MagueyeNGOM) |
 
-**Paquet de thèses :** _à compléter (Eau et climat · Énergie · Mobilités et territoire)_  
+**Paquet de thèses :** Mobilités et territoire  
 **Récit en ligne :** _lien GitHub Pages / Netlify à ajouter_
+
+## Thèses du paquet
+
+Ordre du sujet (non classé par difficulté : le classement est la décision D-001).
+
+1. [Les prix des logements baissent à Limoges.](decisions/these-1.md)
+2. [À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher.](decisions/these-2.md)
+3. [Le réseau de bus de Limoges concentre son offre dans le centre-ville.](decisions/these-3.md)
+4. [Toutes les lignes du réseau de bus de Limoges ne se valent pas.](decisions/these-4.md)
+5. [L'offre de bus à Limoges baisse fortement pendant les vacances scolaires.](decisions/these-5.md)
 
 ## Règles clés du sujet
 

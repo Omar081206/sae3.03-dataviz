@@ -1,4 +1,6 @@
-# Thèse 2 — _énoncé à recopier_
+# Thèse 2 — À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher
+
+> « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
 
 Statut : à classer (traitée / écartée)
 

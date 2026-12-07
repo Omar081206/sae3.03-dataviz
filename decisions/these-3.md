@@ -1,4 +1,6 @@
-# Thèse 3 — _énoncé à recopier_
+# Thèse 3 — Le réseau de bus de Limoges concentre son offre dans le centre-ville
+
+> « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
 
 Statut : à classer (traitée / écartée)
 

@@ -1,4 +1,6 @@
-# Thèse 1 — _énoncé à recopier_
+# Thèse 1 — Les prix des logements baissent à Limoges
+
+> « Les prix des logements baissent à Limoges. »
 
 Statut : à classer (traitée / écartée)
 

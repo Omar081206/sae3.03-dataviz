@@ -1,4 +1,6 @@
-# Thèse 5 — _énoncé à recopier_
+# Thèse 5 — L'offre de bus à Limoges baisse fortement pendant les vacances scolaires
+
+> « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
 
 Statut : à classer (traitée / écartée)
 

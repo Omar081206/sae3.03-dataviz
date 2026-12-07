@@ -1,4 +1,6 @@
-# Thèse 4 — _énoncé à recopier_
+# Thèse 4 — Toutes les lignes du réseau de bus de Limoges ne se valent pas
+
+> « Toutes les lignes du réseau de bus de Limoges ne se valent pas. »
 
 Statut : à classer (traitée / écartée)
 
