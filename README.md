@@ -9,7 +9,7 @@ Concevoir des visualisations de données pour le web et une application interact
 | Membre | GitHub |
 |---|---|
 | Omar | [@Omar081206](https://github.com/Omar081206) |
-| _à compléter_ | |
+| Magueye Ngom | [@MagueyeNGOM](https://github.com/MagueyeNGOM) |
 
 **Paquet de thèses :** _à compléter (Eau et climat · Énergie · Mobilités et territoire)_  
 **Récit en ligne :** _lien GitHub Pages / Netlify à ajouter_
