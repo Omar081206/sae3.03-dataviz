@@ -1,0 +1,36 @@
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+.npm/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Environnement / secrets (clés d'API)
+.env
+.env.*
+!.env.example
+
+# Données brutes volumineuses : documenter le téléchargement dans SOURCES.md
+data/raw/**/*.zip
+data/raw/**/*.parquet
+data/raw/large/
+
+# Builds
+dist/
+.cache/
