@@ -23,3 +23,8 @@ Paquet : **Mobilités et territoire**.
 - **Décision :**
 - **Alternatives écartées :**
 - **Raison :**
+
+### D-003 — 2026-12-07 16:45 — Choix des sources (T1, T2, T3, T5)
+- **Décision :** retenir trois sources, toutes en données brutes à manipuler nous-mêmes : S1 Demandes de valeurs foncières géolocalisées (DGFiP / Etalab) pour T1 et T2 ; S2 horaires théoriques du réseau TCL au format GTFS, version actuelle et archives de transport.data.gouv.fr, pour T2, T3 et T5 ; S3 calendrier scolaire zone A (Éducation nationale) pour T5. Critères de choix : source professionnelle, impartiale et récente. Détail dans [SOURCES.md](../SOURCES.md).
+- **Alternatives écartées :** la carte explore.data.gouv.fr/immobilier (représentation déjà exploitée, pas des données brutes) ; le DVF brut de la DGFiP (sans coordonnées, nécessaires pour T2) ; les indices Notaires-INSEE (pas de détail par vente ni à l'échelle de Limoges) ; les fiches horaires PDF du site TCL (non exploitables) ; les contours IRIS (IGN) et la population par IRIS (INSEE), inutiles avec l'approche simple de T3 sans rapport à la population ; la liste des jours fériés (calendrier.api.gouv.fr), inutile en comparant des jours de semaine ordinaires, les jours fériés se repérant directement dans le GTFS.
+- **Raison :** ces trois sources suffisent à trancher les quatre thèses traitées, viennent d'organismes publics, sont exhaustives et à jour (DVF livré le 2026-10-20, GTFS régénéré le 2026-12-07, calendrier jusqu'en 2027-2028). Le GTFS archivé couvre toute la période sept. 2025 → sept. 2026 nécessaire à T5.
