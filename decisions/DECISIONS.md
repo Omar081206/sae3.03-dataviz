@@ -23,3 +23,8 @@ Paquet : **Mobilités et territoire**.
 - **Décision :**
 - **Alternatives écartées :**
 - **Raison :**
+
+### D-003 — 2026-12-07 15:30 — Source et nettoyage des prix immobiliers (T1, T2)
+- **Décision :** utiliser les DVF géolocalisées Etalab (livraison d'octobre 2026, 2021-S2 → 2026-S1), filtrées sur Limoges (87085) par `scripts/dvf_limoges.py`. Garder les ventes d'un seul logement (maison ou appartement), surface ≥ 9 m², prix au m² = valeur foncière / surface bâtie, et marquer comme aberrantes les valeurs hors [P1 ; P99] par type. Comparer les médianes par semestre.
+- **Alternatives écartées :** la visualisation explore.data.gouv.fr (pas de contrôle sur le traitement), le DVF brut DGFiP (pas de coordonnées, nécessaires pour T2), les indices Notaires-INSEE (pas de détail par vente), l'archive par commune de files.data.gouv.fr (livraison d'avril 2026, marquée à supprimer).
+- **Raison :** c'est la source officielle et exhaustive, avec des coordonnées par vente utiles pour T2. La médiane résiste aux ventes atypiques et le filtre mono-logement donne un prix unitaire fiable. Voir la fiche S1 dans SOURCES.md.
