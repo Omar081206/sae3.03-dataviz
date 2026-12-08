@@ -21,7 +21,8 @@ Statut : traitée
 
 - **S1, DVF géolocalisées** : prix, surface et position GPS de chaque vente. On garde les 9 760 ventes d'un seul logement, moins les 10 sans coordonnées.
 - **S2, GTFS du réseau TCL** : position des arrêts et horaires, pour repérer les lignes fréquentes.
-- **Réseau qui change pendant la période des ventes :** entre octobre 2024 et novembre 2026, seuls 7 arrêts sur 529 ont disparu ou bougé de plus de 100 m (S2). On utilise le réseau actuel et on écarte les ventes situées près de ces 7 arrêts. Avant octobre 2024, on ne peut pas vérifier les arrêts, faute d'archives : c'est une limite qu'on signalera.
+- **S4, rapports de l'exploitant** : la fréquentation par ligne en 2024 sert à vérifier que les lignes avec le plus de bus sont aussi les plus utilisées.
+- **Réseau qui change pendant la période des ventes :** le réseau a été restructuré en septembre 2022, en 2023-2024 et en septembre 2025 (S4). Entre octobre 2024 et novembre 2026, seuls 7 arrêts sur 529 ont disparu ou bougé de plus de 100 m (S2). On utilise le réseau actuel et on écarte les ventes situées près de ces 7 arrêts. Avant octobre 2024, on ne peut pas vérifier les arrêts, faute d'archives : c'est une limite qu'on signalera.
 
 ## 3. Visualisations envisagées et choix retenu
 
@@ -61,6 +62,6 @@ Statut : traitée
 - **Raison :** très peu d'arrêts ont changé, et les lignes principales du centre existent toujours. Écarter ces quelques arrêts garde presque toutes les ventes.
 
 ### T2-003 — 2026-12-08 15:45 — Modification du plan : maisons et appartements confondus
-- **Décision :** comparer un seul prix médian au m², maisons et appartements confondus, au lieu de deux comparaisons séparées ; la fréquence des lignes vient uniquement des horaires GTFS (S2), sans données de fréquentation.
+- **Décision :** comparer un seul prix médian au m², maisons et appartements confondus, au lieu de deux comparaisons séparées.
 - **Alternatives écartées :** garder la comparaison séparée par type de logement (prévue en T2-001).
-- **Raison :** l'équipe ne distingue pas maisons et appartements dans l'analyse, et SOURCES.md ne retient que S1, S2 et S3.
+- **Raison :** l'équipe ne distingue pas maisons et appartements dans l'analyse.

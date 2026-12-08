@@ -7,7 +7,7 @@ Statut : traitée
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
 - **Espace :** tout le réseau TCL de Limoges Métropole.
-- **Centre-ville :** la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle), qui couvre à peu près l'intérieur des boulevards (voir l'entrée T3-001). On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes, pour ne pas choisir un centre qui favorise d'avance la thèse.
+- **Centre-ville :** la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle), qui couvre à peu près l'intérieur des boulevards (voir [SOURCES.md](../SOURCES.md), fiche S2). On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes, pour ne pas choisir un centre qui favorise d'avance la thèse.
 - **Temps :** un jour ordinaire de semaine en période scolaire, dans la version actuelle des horaires (novembre 2026).
 - **Ce qu'on mesure :** le nombre de passages de bus à chaque arrêt dans la journée (bus où l'on peut monter), regroupés par anneau de distance à l'hôtel de ville : 0-1 km, 1-2 km, 2-3 km, 3-5 km, plus de 5 km.
 - **Critère pour trancher :**
