@@ -35,3 +35,22 @@ Paquet : **Mobilités et territoire**.
 - **Décision :** on ne traite pas la thèse 4 (« Toutes les lignes du réseau de bus de Limoges ne se valent pas »). On garde les thèses 1, 2, 3 et 5, le sujet en demandant au moins 4 sur 5. Détail dans (these-4.md).
 - **Alternatives écartées :** traiter la thèse en gardant un seul critère, la fréquence des bus. Ce choix serait arbitraire et le résultat connu d'avance.
 - **Raison :** « se valoir » est flou. Les critères qui comptent pour un usager, la fréquentation et la ponctualité, n'ont aucune donnée ouverte. Avec ce qu'on peut mesurer (les horaires GTFS), la thèse est vraie d'avance et ferait doublon avec la thèse 3.
+
+
+### Classement des thèses par difficulté (du plus au moins dur)
+
+- [Thèse 2](these-2.md) : À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher.
+- [Thèse 3](these-3.md) : Le réseau de bus de Limoges concentre son offre dans le centre-ville.
+- [Thèse 5](these-5.md) : L'offre de bus à Limoges baisse fortement pendant les vacances scolaires.
+- [Thèse 1](these-1.md) : Les prix des logements baissent à Limoges.
+
+
+**Justification**
+
+La thèse 2 est la plus difficile parce que c'est la seule qui croise deux sources, les prix de vente et les horaires de bus. Il faut rattacher chaque vente aux arrêts proches, ce qui demande un calcul de distance. Et même si les logements sont plus chers près des bus fréquents, ça ne prouve pas que le bus en est la cause : les bus fréquents passent surtout dans le centre, où les prix sont déjà différents.
+
+La thèse 3 vient ensuite parce qu'il faut décider ce qu'est le « centre-ville ». La thèse ne le précise pas, et aucun périmètre n'est disponible sous forme de données. On doit donc fixer nous-mêmes une limite et la justifier, et le résultat peut changer selon l'endroit où on la place.
+
+La thèse 5 pose une question claire : y a-t-il moins de bus pendant les vacances ? La difficulté est de comparer des jours comparables, par exemple des jours de semaine en période scolaire et pendant les vacances, sans jours fériés, sur une période d'un an fixée à l'avance (septembre 2025 à septembre 2026).
+
+La thèse 1 est la plus simple. Elle n'utilise qu'une source (DVF) et un calcul : le prix médian au m² par année. Il faut quand même faire attention au choix de la période, au mélange de maisons et d'appartements qui varie d'une année à l'autre, et à l'inflation.
