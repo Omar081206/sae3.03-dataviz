@@ -2,23 +2,54 @@
 
 > « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
 
-Statut : à classer (traitée / écartée)
+Statut : traitée
 
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
+- **Espace :** tout le réseau TCL de Limoges Métropole.
+- **Centre-ville :** la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle), qui couvre à peu près l'intérieur des boulevards (voir [SOURCES.md](../SOURCES.md), fiche S2). On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes, pour ne pas choisir un centre qui favorise d'avance la thèse.
+- **Temps :** un jour ordinaire de semaine en période scolaire, dans la version actuelle des horaires (novembre 2026).
+- **Ce qu'on mesure :** le nombre de passages de bus à chaque arrêt dans la journée (bus où l'on peut monter), regroupés par anneau de distance à l'hôtel de ville : 0-1 km, 1-2 km, 2-3 km, 3-5 km, plus de 5 km.
+- **Critère pour trancher :**
+  - Confirmée si le centre-ville a nettement plus de passages par arrêt que le reste du réseau (au moins le double) et si le nombre de passages par arrêt diminue quand on s'éloigne du centre.
+  - Nuancée si le centre a plus de passages par arrêt, mais moins du double, ou si un autre anneau a autant de passages que lui.
+  - Réfutée si le centre n'a pas plus de passages par arrêt que le reste.
+
 ## 2. Données retenues et justification
+
+- **S2, GTFS du réseau TCL** : position de chaque arrêt et heure de chaque passage. C'est la seule source qui donne l'offre de bus arrêt par arrêt.
+- On compte par arrêt et non par ligne, car la thèse parle de l'endroit où se trouve l'offre.
+- On compte les passages par arrêt plutôt que le total par anneau : un anneau plus grand contient forcément plus d'arrêts, et le total serait plus élevé sans que l'offre y soit plus concentrée.
+- Pas de données de population (contours IRIS, INSEE) : la thèse porte sur la répartition de l'offre, pas sur son adéquation aux habitants (décision D-003).
 
 ## 3. Visualisations envisagées et choix retenu
 
+| Visualisation | Pour | Contre |
+|---|---|---|
+| Carte des arrêts, cercles proportionnels au nombre de passages, avec le cercle de 1 km | Montre où est l'offre, se comprend tout de suite | Les cercles se superposent dans le centre, difficile de comparer des chiffres |
+| Barres : passages moyens par arrêt selon l'anneau de distance | Donne un chiffre précis par anneau, tranche directement | Ne montre pas la géographie |
+| Carte de chaleur | Visuellement forte | Dépend beaucoup du réglage du lissage, peu lisible en chiffres |
+
+**Choix retenu :** la carte des arrêts et les barres par anneau, côte à côte. La carte montre où est l'offre, les barres donnent les chiffres pour trancher. Interaction : un curseur pour changer le rayon du centre-ville (1, 1,5 ou 2 km), pour vérifier que la conclusion ne dépend pas de la limite choisie, et le survol d'un arrêt pour voir son nom et son nombre de passages.
+
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
+
+- **Verdict pressenti :** confirmée. Presque toutes les lignes passent par le centre pour les correspondances (place Winston-Churchill, à environ 650 m de l'hôtel de ville).
+- **Confiance :** forte.
+- **Ce qui ferait changer d'avis :** des pôles hors du centre (par exemple le pôle La Bastide ou le pôle Saint-Lazare) avec autant de passages par arrêt que le centre.
 
 ## 5. Choix techniques (stack, librairies, justification)
 
+- **Préparation des données :** script Python avec les modules standard (`csv`, `math`, `datetime`). Il lit le calendrier pour trouver les bus du jour choisi, compte les passages par arrêt et calcule la distance à l'hôtel de ville.
+- **Visualisation :** D3.js pour la carte en SVG (projection des coordonnées GPS) et les barres, avec le curseur de rayon et le survol.
+
 ## 6. Après exécution : pronostic vs résultats
+
+À remplir après exécution.
 
 ## Entrées
 
-### T3-001 — AAAA-MM-JJ HH:MM —
-- **Décision :**
-- **Alternatives écartées :**
-- **Raison :**
+### T3-001 — 2026-12-08 15:10 — Cadrage de la thèse
+- **Décision :** le centre-ville est la zone à moins de 1 km de l'hôtel de ville ; on compare le nombre moyen de passages par arrêt selon la distance au centre, un jour de semaine en période scolaire.
+- **Alternatives écartées :** le périmètre officiel Action cœur de ville (pas disponible en fichier de données) ; un centre placé à la place Winston-Churchill (cela favoriserait la thèse d'avance) ; le total des passages par zone (les zones plus grandes ont plus d'arrêts) ; une comparaison avec la population par quartier (hors du sujet de la thèse, décision D-003).
+- **Raison :** un cercle autour de l'hôtel de ville est simple à calculer et à expliquer, et le curseur de rayon permet de montrer que la conclusion ne dépend pas de cette limite.
