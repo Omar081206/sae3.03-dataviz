@@ -1,56 +1,193 @@
 # Fiches sources
 
-Une fiche par source retenue, remplie **avant la revue de fin de J2**.
+Trois sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont des données brutes, gratuites et téléchargeables sans clé d'accès.
 
-## Index
-
-| Code | Source | Producteur | Format | Thèses |
-|---|---|---|---|---|
-| S1 | Ventes immobilières géolocalisées (DVF) | DGFiP / Etalab | CSV | T1, T2 |
-| S2 | Horaires du réseau TCL (actuels et archives) | Nouvelle-Aquitaine Mobilités / transport.data.gouv.fr | GTFS (CSV) | T2, T3, T5 |
-| S3 | Calendrier scolaire zone A | Éducation nationale | CSV | T5 |
+| Code | Source | Producteur | Thèses |
+|---|---|---|---|
+| S1 | Ventes immobilières géolocalisées (DVF) | DGFiP | T1, T2 |
+| S2 | Horaires théoriques du réseau de bus TCL (GTFS) | Nouvelle-Aquitaine Mobilités | T2, T3, T5 |
+| S3 | Calendrier scolaire de Limoges | Ministère de l'Éducation nationale | T5 |
 
 ---
 
-## S1 — Demandes de valeurs foncières géolocalisées (DVF)
+## S1 — Ventes immobilières géolocalisées (DVF)
 
-| Rubrique | Contenu |
+### Thèse(s) concernée(s)
+
+- **T1** « Les prix des logements baissent à Limoges. »
+  Usage : évolution du prix au m² des logements vendus.
+- **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
+  Usage : prix au m² selon la distance aux arrêts des lignes fréquentes (S2), grâce aux coordonnées de chaque vente.
+
+### Producteur et lien
+
+- **Producteur :** Direction générale des Finances publiques (DGFiP), à partir des actes de vente enregistrés par les notaires. Mise en forme et géolocalisation par Etalab.
+- **Lien :** <https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees>
+- **Version :** 20/10/2026, téléchargée le 07/12/2026.
+
+### Couverture
+
+- **Lieu :** toutes les ventes immobilières de Limoges (code commune 87085).
+- **Période :** du 01/07/2021 au 30/06/2026, soit 5 ans. 2021 et 2026 ne comptent qu'un semestre chacune.
+
+### Granularité
+
+- Une ligne par bien d'une vente : une vente qui comprend un appartement et une cave occupe 2 lignes avec le même identifiant.
+- Date au jour près.
+- Position GPS du centre de la parcelle.
+
+Le fichier compte 40 colonnes. Nous en utilisons 8 :
+
+| Colonne | Contenu |
 |---|---|
-| Thèse(s) concernée(s) | T1 (évolution des prix) ; T2 (prix selon la proximité du bus, grâce aux coordonnées de chaque vente) |
-| Producteur et lien | DGFiP (données sources), mises en forme et géolocalisées par Etalab. Page : <https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees>. Livraison du 2026-10-20, téléchargée le 2026-12-07. |
-| Couverture | 2021-07-01 → 2026-06-30 (2021 et 2026 = un seul semestre). France hors Alsace-Moselle et Mayotte ; Limoges (INSEE 87085) couverte. Les 5 années sont recalculées à chaque livraison semestrielle et les plus anciennes en sortent. |
-| Granularité | Une ligne par local ou parcelle d'une vente, à la date de l'acte (jour). Coordonnées GPS (WGS-84) au centre de la parcelle cadastrale. |
-| Format et accès | CSV UTF-8 compressé, un fichier national par année (`full-AAAA.csv.gz`, ~80 Mo), sans clé. Pour Limoges : 34 599 lignes (~7 Mo). |
-| Licence | Licence Ouverte 2.0. Mention : « Source : DGFiP, Demandes de valeurs foncières géolocalisées, Etalab / data.gouv.fr, livraison octobre 2026 ». |
-| Limites repérées | Seulement 5 ans glissants (rien avant mi-2021). Le prix porte sur toute la vente : une vente de plusieurs biens n'a pas de prix unitaire. Pas d'état du bien, de DPE ni d'étage. Délai d'environ un semestre. Quelques ventes sans coordonnées. |
-| Pourquoi celle-ci | Source officielle et exhaustive des ventes. Préférée au DVF brut de la DGFiP (format texte, sans coordonnées) et aux indices Notaires-INSEE (pas de détail par vente ni à l'échelle de Limoges). |
+| `id_mutation` | Identifiant de la vente |
+| `date_mutation` | Date de la vente |
+| `nature_mutation` | Vente, adjudication, échange… |
+| `valeur_fonciere` | Prix total en € |
+| `surface_reelle_bati` | Surface en m² |
+| `type_local` | Sert uniquement à garder les maisons et appartements, et à écarter dépendances et locaux commerciaux |
+| `longitude`, `latitude` | Position de la vente |
+
+### Format et accès
+
+- Fichiers CSV, un par année, téléchargeables pour la France entière ou pour la seule commune de Limoges.
+- Limoges sur 5 ans : 34 599 lignes, soit 13 455 ventes.
+- Après nettoyage : 9 760 ventes d'un seul logement (maison ou appartement).
+
+### Licence
+
+Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Demandes de valeurs foncières géolocalisées, Etalab, octobre 2026 ».
+
+### Limites repérées
+
+- Pas de données avant juillet 2021.
+- Une vente de plusieurs logements n'a qu'un prix global, donc pas de prix au m² par logement : ces ventes sont écartées.
+- Rien sur l'état du bien, son étage ou son étiquette énergie.
+- Les ventes apparaissent avec environ 6 mois de retard.
+- 10 ventes de logement n'ont pas de coordonnées et ne peuvent pas servir pour T2.
+
+### Pourquoi celle-ci
+
+- C'est la seule source qui recense toutes les ventes avec leur prix et leur position.
+- Le fichier DVF d'origine de la DGFiP n'a pas de coordonnées.
+- Les indices des notaires et de l'INSEE ne donnent ni le détail par vente ni de chiffre pour Limoges seule.
 
 ---
 
-## S2 — Horaires théoriques du réseau TCL (GTFS, version actuelle et archives)
+## S2 — Horaires théoriques du réseau de bus TCL (GTFS)
 
-| Rubrique | Contenu |
+### Thèse(s) concernée(s)
+
+- **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
+  Usage : repérer les arrêts desservis par des lignes fréquentes.
+- **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
+  Usage : compter les passages de bus selon la distance au centre-ville.
+- **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
+  Usage : comparer le nombre de passages les jours de vacances et les jours d'école, de septembre 2025 à septembre 2026.
+
+### Producteur et lien
+
+- **Producteur :** Nouvelle-Aquitaine Mobilités, pour Limoges Métropole (réseau TCL, exploité par la STCL).
+- **Archivage :** chaque version publiée est archivée par transport.data.gouv.fr, le portail national des données de transport.
+- **Lien (liste des versions) :** <https://transport.data.gouv.fr/datasets/211/resources_history_csv>
+- **Téléchargé le :** 07/12/2026.
+
+### Couverture
+
+- **Lieu :** tout le réseau de Limoges Métropole, y compris les communes voisines.
+- **Période :** 77 versions publiées entre le 03/10/2024 et le 20/11/2026.
+- Chaque version couvre quelques mois de service : la dernière va du 17/11/2026 au 13/06/2027.
+
+### Granularité
+
+Chaque passage de chaque bus à chaque arrêt, à la minute, pour chaque jour de service. Une version contient 8 tables. Nous en utilisons 6 :
+
+| Table | Contenu |
 |---|---|
-| Thèse(s) concernée(s) | T2 (fréquence des lignes près des logements), T3 (part des passages selon la distance au centre-ville), T5 (offre en vacances vs période scolaire, sept. 2025 → sept. 2026) |
-| Producteur et lien | Nouvelle-Aquitaine Mobilités, pour Limoges Métropole (réseau TCL, exploité par la STCL), archivé automatiquement par transport.data.gouv.fr (ministère chargé des Transports). Lien : <https://transport.data.gouv.fr/datasets/211/resources_history_csv> : liste de toutes les versions publiées, chacune téléchargeable par sa colonne `permanent_url`. Téléchargé le 2026-12-07. |
-| Couverture | Réseau de Limoges Métropole. Version actuelle : service du 2026-11-17 au 2027-06-13. Archives : 77 versions publiées du 2024-10-03 au 2026-11-20. |
-| Granularité | Chaque passage de chaque bus à chaque arrêt (heure à la minute), par jour de service. Arrêts géolocalisés. |
-| Format et accès | ZIP au format standard GTFS (fichiers CSV), ~2,6 Mo par version, sans clé. Version actuelle : 46 lignes, 1 649 arrêts, 12 452 courses, 314 775 passages. Dans la liste des archives, ne garder que `resource_id` 82348 (GTFS) ; 82349 est le même contenu au format NeTEx (XML). |
-| Licence | ODbL avec conditions particulières : citer la source et repartager sous la même licence toute base qu'on en tire. |
-| Limites repérées | Horaires **théoriques** : pas de retards, de bus supprimés ni de fréquentation. Chaque fichier ne couvre que quelques mois : pour un jour donné, prendre la version la plus récente publiée avant ce jour. Le réseau couvre aussi les communes voisines de Limoges Métropole. |
-| Pourquoi celle-ci | Format standard officiel publié par l'autorité régionale, seule source des horaires passés. Les fiches horaires PDF du site TCL ne sont pas exploitables. |
+| `routes` | Les lignes : numéro, nom |
+| `stops` | Les arrêts : nom, latitude, longitude |
+| `trips` | Les courses : ligne, sens, jours de circulation |
+| `stop_times` | L'heure de passage de chaque course à chaque arrêt |
+| `calendar`, `calendar_dates` | Les jours où chaque course circule, avec les exceptions comme les jours fériés |
+
+Dernière version : 46 lignes, 1 649 arrêts, 12 452 courses, 314 775 passages.
+
+### Format et accès
+
+- Format standard international GTFS : un ZIP de fichiers CSV par version (2,6 Mo compressé, 52 Mo décompressé).
+- La liste des versions est un CSV : chaque ligne donne la date de publication et le lien de téléchargement (colonne `permanent_url`).
+- Les lignes `resource_id` = 82348 sont au format GTFS.
+- Les lignes 82349 contiennent les mêmes données dans un autre format (NeTEx, XML) et ne sont pas utilisées.
+
+### Licence
+
+ODbL (Open Database License).
+
+### Limites repérées
+
+- Ce sont les horaires **prévus** : pas de retards, pas de bus supprimés, pas de nombre de voyageurs.
+- Pour un jour donné, il faut utiliser la dernière version publiée avant ce jour.
+
+### Pourquoi celle-ci
+
+- C'est la seule source officielle et lisible par un programme des horaires du réseau.
+- C'est la seule qui garde les horaires des mois passés (nécessaires pour T5).
+- Les fiches horaires du site TCL sont des PDF, sans historique.
 
 ---
 
-## S3 — Calendrier scolaire (zone A, Limoges)
+## S3 — Calendrier scolaire de Limoges
 
-| Rubrique | Contenu |
+### Thèse(s) concernée(s)
+
+- **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
+  Usage : classer chaque jour de septembre 2025 à septembre 2026 en jour de vacances ou jour d'école.
+
+### Producteur et lien
+
+- **Producteur :** ministère de l'Éducation nationale.
+- **Lien (export limité à Limoges) :** <https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/exports/csv?where=location%3D%22Limoges%22>
+- **Téléchargé le :** 07/12/2026.
+
+### Couverture
+
+- **Lieu :** académie de Limoges (zone A).
+- **Période :** années scolaires 2017-2018 à 2027-2028.
+
+Vacances 2025-2026 (la date de fin est celle de la reprise des cours) :
+
+| Vacances | Début | Fin |
+|---|---|---|
+| Toussaint | 18/10/2025 | 03/11/2025 |
+| Noël | 20/12/2025 | 05/01/2026 |
+| Hiver | 07/02/2026 | 23/02/2026 |
+| Printemps | 04/04/2026 | 20/04/2026 |
+| Pont de l'Ascension | 14/05/2026 | 18/05/2026 |
+| Été | 04/07/2026 | — |
+
+### Granularité
+
+Une ligne par période de vacances. Le fichier compte 7 colonnes. Nous en utilisons 4 :
+
+| Colonne | Contenu |
 |---|---|
-| Thèse(s) concernée(s) | T5 (distinguer jours de vacances et jours d'école) |
-| Producteur et lien | Ministère de l'Éducation nationale, plateforme data.education.gouv.fr. Export filtré sur Limoges : <https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/exports/csv?where=location%3D%22Limoges%22>. Téléchargé le 2026-12-07. |
-| Couverture | Années scolaires 2017-2018 à 2027-2028 ; académie de Limoges, zone A. Pour 2025-2026, toutes les périodes sont présentes : Toussaint, Noël, hiver, printemps, pont de l'Ascension et été. |
-| Granularité | Une ligne par période de vacances (début, fin, zone, année scolaire). |
-| Format et accès | CSV (séparateur `;`), 75 lignes, 8 Ko, sans clé. |
-| Licence | Licence Ouverte 2.0. |
-| Limites repérées | Les dates sont en UTC (`2025-10-17T22:00:00+00:00` = samedi 18/10 à 0 h, heure de Paris) : à convertir avant de comparer. Certaines périodes apparaissent deux fois avec une date de fin décalée d'un jour (ex. été 2026 : 30/08 et 31/08) : à dédoublonner. |
-| Pourquoi celle-ci | Source officielle du ministère, directement filtrable sur Limoges. |
+| `description` | Nom des vacances |
+| `population` | Élèves ou enseignants |
+| `start_date`, `end_date` | Début et fin |
+
+### Format et accès
+
+Un CSV (séparateur `;`) de 75 lignes.
+
+### Licence
+
+Licence Ouverte 2.0 : réutilisation libre en citant le ministère de l'Éducation nationale.
+
+### Limites repérées
+
+- Les dates sont en heure universelle (UTC) : `2025-10-17T22:00:00+00:00` correspond au samedi 18/10/2025 à 0 h, heure de Paris. Il faut les convertir avant de les comparer aux horaires de bus.
+- Les vacances d'été apparaissent deux fois, une ligne pour les élèves et une pour les enseignants : on garde la ligne des élèves.
+
+### Pourquoi celle-ci
+
+C'est le calendrier officiel publié par le ministère, déjà filtrable sur Limoges.
