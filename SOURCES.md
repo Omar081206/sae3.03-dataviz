@@ -18,7 +18,7 @@ Quatre sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes so
 - **T1** « Les prix des logements baissent à Limoges. »
   Usage : évolution du prix au m² des logements vendus.
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
-  Usage : prix au m² selon la distance aux arrêts des lignes fréquentes (S2), grâce aux coordonnées de chaque vente.
+  Usage : prix au m² selon la distance aux arrêts des lignes fréquentes (S2), grâce aux coordonnées de chaque vente. Seulement les ventes du 01/10/2024 au 30/06/2026, la période où les archives des horaires de bus existent (voir S2).
 
 ### Producteur et lien
 
@@ -37,10 +37,11 @@ Quatre sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes so
 - Date au jour près.
 - Position GPS du centre de la parcelle.
 
-Le fichier compte 40 colonnes. Nous en utilisons 8 :
+Le fichier compte 40 colonnes. Nous en utilisons 9 :
 
 | Colonne | Contenu |
 |---|---|
+| `code_commune` | Filtre sur la commune de Limoges (`87085`) |
 | `id_mutation` | Identifiant de la vente |
 | `date_mutation` | Date de la vente |
 | `nature_mutation` | Vente, adjudication, échange… |
@@ -51,9 +52,9 @@ Le fichier compte 40 colonnes. Nous en utilisons 8 :
 
 ### Format et accès
 
-- Fichiers CSV, un par année, téléchargeables pour la France entière ou pour la seule commune de Limoges.
+- Fichiers CSV compressés, un par année (un par semestre pour 2021 et 2026), pour la France entière : on garde les lignes du code commune 87085. Les fichiers par commune du même site viennent d'une ancienne livraison (avril 2026, sans 2026) et ne sont pas utilisés.
 - Limoges sur 5 ans : 34 599 lignes, soit 13 455 ventes.
-- Après nettoyage : 9 760 ventes d'un seul logement (maison ou appartement).
+- Après nettoyage : 9 709 ventes d'un seul logement (maison ou appartement), dont 3 284 depuis le 01/10/2024 (période de T2).
 
 ### Licence
 
@@ -61,11 +62,12 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 
 ### Limites repérées
 
-- Pas de données avant juillet 2021.
+- Pas de données avant juillet 2021 dans la livraison d'octobre 2026 (fenêtre glissante de 5 ans ; les livraisons antérieures, comme l'archive d'avril 2026, couvrent des périodes plus anciennes).
+- La DGFiP publie deux livraisons par an (avril et octobre) qui retraitent rétroactivement l'ensemble des 5 années (actes tardifs et corrections ; `id_mutation` n'est pas stable d'une livraison à l'autre). Tous nos chiffres reposent uniquement sur la livraison d'octobre 2026.
 - Une vente de plusieurs logements n'a qu'un prix global, donc pas de prix au m² par logement : ces ventes sont écartées.
 - Rien sur l'état du bien, son étage ou son étiquette énergie.
 - Les ventes apparaissent avec environ 6 mois de retard.
-- 10 ventes de logement n'ont pas de coordonnées et ne peuvent pas servir pour T2.
+- 8 ventes de logement n'ont pas de coordonnées (6 depuis le 01/10/2024) et ne peuvent pas servir pour T2.
 
 ### Pourquoi celle-ci
 
@@ -83,13 +85,13 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
   Usage : repérer les arrêts desservis par des lignes fréquentes.
 - **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
   Usage : compter les passages de bus selon la distance au centre-ville.
-  Définition du centre-ville : la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle, latitude 45,8271, longitude 1,2594, d'après la Base Adresse Nationale). Ce cercle couvre à peu près l'intérieur des boulevards. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse.
+  Définition du centre-ville : la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle, latitude 45,8271, longitude 1,2594, d'après la Base Adresse Nationale). Ce cercle englobe l'hypercentre (place Winston-Churchill à ~640 m, gare des Bénédictins à ~870 m) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; dans T3, le rayon est aussi testé à 1,5 et 2 km.
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
-  Usage : comparer le nombre de passages les jours de vacances et les jours d'école, de septembre 2025 à septembre 2026.
+  Usage : comparer le nombre de courses les jours de vacances et les jours d'école, du 01/09/2025 au 31/08/2026.
 
 ### Producteur et lien
 
-- **Producteur :** Nouvelle-Aquitaine Mobilités, pour Limoges Métropole (réseau TCL, exploité par la STCL).
+- **Producteur :** Nouvelle-Aquitaine Mobilités, pour Limoges Métropole (réseau TCL, exploité par la STCLM).
 - **Archivage :** chaque version publiée est archivée par transport.data.gouv.fr, le portail national des données de transport.
 - **Lien (liste des versions) :** <https://transport.data.gouv.fr/datasets/211/resources_history_csv>
 - **Téléchargé le :** 07/12/2026.
@@ -99,7 +101,7 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 - **Lieu :** tout le réseau de Limoges Métropole, y compris les communes voisines.
 - **Période :** 77 versions publiées entre le 03/10/2024 et le 20/11/2026.
 - Chaque version couvre quelques mois de service : la dernière va du 17/11/2026 au 13/06/2027.
-- **Période de T5 vérifiée :** les 17 versions publiées entre le 23/07/2025 et le 21/09/2026 couvrent chaque jour du 01/09/2025 au 06/09/2026, sans trou. Seul le 1er mai 2026 n'a aucun bus, ce qui correspond à un jour sans service.
+- **Période de T5 vérifiée :** du 01/09/2025 au 31/08/2026, on utilise 13 versions, publiées entre le 27/08/2025 et le 17/08/2026 (pour chaque jour, la dernière publiée avant ce jour). Elles couvrent chaque jour, sans trou. Seul le 1er mai 2026 n'a aucun bus, ce qui correspond à un jour sans service. La version du 02/09/2026 n'a pas de fichier `calendar_dates` et n'est pas utilisée.
 
 ### Granularité
 
@@ -108,12 +110,14 @@ Chaque passage de chaque bus à chaque arrêt, à la minute, pour chaque jour de
 | Table | Contenu |
 |---|---|
 | `routes` | Les lignes : numéro, nom |
-| `stops` | Les arrêts : nom, latitude, longitude |
+| `stops` | Les arrêts : nom, latitude, longitude. Le fichier mélange deux niveaux : les zones d'arrêt (l'arrêt au sens de l'usager, par exemple « Place Winston Churchill ») et les quais qui les composent (un poteau par sens ou par groupe de lignes) |
 | `trips` | Les courses : ligne, sens, jours de circulation |
 | `stop_times` | L'heure de passage de chaque course à chaque arrêt |
 | `calendar`, `calendar_dates` | Les jours où chaque course circule, avec les exceptions comme les jours fériés |
 
-Dernière version : 47 lignes, 1 649 arrêts, 12 452 courses, 314 775 passages.
+Dernière version : 47 lignes, 533 zones d'arrêt regroupant 1 116 quais (1 649 lignes dans la table `stops`), 12 452 courses, 314 775 passages.
+
+Dans tout le projet, « arrêt » veut dire zone d'arrêt : les passages des quais d'une même zone sont additionnés.
 
 ### Format et accès
 
@@ -130,14 +134,14 @@ ODbL (Open Database License).
 
 - Ce sont les horaires **prévus** : pas de retards, pas de bus supprimés, pas de nombre de voyageurs.
 - Pour un jour donné, il faut utiliser la dernière version publiée avant ce jour.
-- Les archives ne remontent qu'au 03/10/2024 : on ne peut pas voir les horaires plus anciens.
+- Les archives ne remontent qu'au 03/10/2024 : on ne peut pas voir les horaires plus anciens. C'est pour ça que T2 ne garde que les ventes à partir d'octobre 2024.
 
 #### Vérifications faites sur les archives
 
 Le réseau a été restructuré plusieurs fois depuis 2020 (dates dans la fiche S4). En comparant les versions archivées :
 
-- **T5 :** la période du 01/09/2025 au 06/09/2026 commence juste après la dernière restructuration (septembre 2025), donc tout se passe sur le même réseau. En semaine de période scolaire, l'offre reste stable toute l'année (2 109 courses par jour en septembre 2025, 2 128 en mai 2026). Seuls changements : l'ajout de la ligne AERO en mars 2026 et une légère baisse à partir de mi-juin 2026 (2 016 courses par jour). On commence bien le 01/09/2025 : avant, c'était l'ancien réseau.
-- **T2 :** les ventes DVF (mi-2021 à mi-2026) couvrent trois restructurations. Entre octobre 2024 et novembre 2026, seuls 7 arrêts sur 529 ont disparu ou bougé de plus de 100 m, et les lignes principales du centre (trolleybus 1 à 6, lignes 8 et 10) existent toujours. Avant octobre 2024, on ne peut pas vérifier, faute d'archives.
+- **T5 :** la période du 01/09/2025 au 31/08/2026 commence juste après la dernière restructuration (septembre 2025), donc tout se passe sur le même réseau. En semaine de période scolaire, l'offre reste stable toute l'année (2 109 courses par jour en septembre 2025, 2 128 en mai 2026). Seuls changements : l'ajout de la ligne AERO en mars 2026 et une légère baisse à partir de mi-juin 2026 (2 016 courses par jour). On commence bien le 01/09/2025 : avant, c'était l'ancien réseau (1 938 courses par jour en octobre 2024). On s'arrête au 31/08/2026 : à partir du 01/09/2026, c'est la rentrée 2026-2027.
+- **T2 :** 66 % des ventes DVF de 2021 à 2026 ont eu lieu avant octobre 2024, quand on n'a aucune archive des horaires, et le réseau a été restructuré deux fois pendant cette période (2022, puis 2023-2024). On ne garde donc que les ventes du 01/10/2024 au 30/06/2026. Sur cette période, les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10 : au moins 4 bus par heure dans un sens, de 7 h à 19 h) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau complet, 6 zones d'arrêt sur 529 (octobre 2024) ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (soit 533 zones en novembre 2026). Sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 2 ajoutés (St Pierre, C.H.U. Dupuytren 2).
 
 ### Pourquoi celle-ci
 
@@ -152,7 +156,7 @@ Le réseau a été restructuré plusieurs fois depuis 2020 (dates dans la fiche 
 ### Thèse(s) concernée(s)
 
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
-  Usage : classer chaque jour de septembre 2025 à septembre 2026 en jour de vacances ou jour d'école.
+  Usage : classer chaque jour du 01/09/2025 au 31/08/2026 en jour de vacances ou jour d'école.
 
 ### Producteur et lien
 
@@ -174,7 +178,7 @@ Vacances 2025-2026 (la date de fin est celle de la reprise des cours) :
 | Hiver | 07/02/2026 | 23/02/2026 |
 | Printemps | 04/04/2026 | 20/04/2026 |
 | Pont de l'Ascension | 14/05/2026 | 18/05/2026 |
-| Été | 04/07/2026 | — |
+| Été | 04/07/2026 | 01/09/2026 |
 
 ### Granularité
 
@@ -198,10 +202,12 @@ Licence Ouverte 2.0 : réutilisation libre en citant le ministère de l'Éducati
 
 - Les dates sont en heure universelle (UTC) : `2025-10-17T22:00:00+00:00` correspond au samedi 18/10/2025 à 0 h, heure de Paris. Il faut les convertir avant de les comparer aux horaires de bus.
 - Les vacances d'été apparaissent deux fois, une ligne pour les élèves et une pour les enseignants : on garde la ligne des élèves.
+- Le lundi 31/08/2026 est encore dans les vacances d'été des élèves (reprise le 01/09/2026), mais le réseau TCL repasse déjà en horaires scolaires dès ce jour (pré-rentrée des enseignants). Le pont de l'Ascension (vendredi 15/05/2026) figure bien dans S3 et bascule en horaires de vacances.
 
 ### Pourquoi celle-ci
 
-C'est le calendrier officiel publié par le ministère, déjà filtrable sur Limoges.
+- C'est le calendrier officiel publié par le ministère, déjà filtrable sur Limoges.
+- Alternative écartée : la liste des jours fériés (calendrier.api.gouv.fr), inutile car les jours fériés se repèrent directement dans le GTFS (S2). Il n'existe pas d'autre source officielle du calendrier scolaire.
 
 ---
 
@@ -210,9 +216,9 @@ C'est le calendrier officiel publié par le ministère, déjà filtrable sur Lim
 ### Thèse(s) concernée(s)
 
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
-  Usage : dater la dernière restructuration du réseau, pour vérifier que la période étudiée (septembre 2025 à septembre 2026) se passe sur un seul et même réseau.
+  Usage : dater la dernière restructuration du réseau, pour vérifier que la période étudiée (du 01/09/2025 au 31/08/2026) se passe sur un seul et même réseau.
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
-  Usage : dater les restructurations pendant la période des ventes DVF (mi-2021 à mi-2026), et vérifier avec la fréquentation par ligne que les lignes avec le plus de bus sont aussi les plus utilisées.
+  Usage : dater les restructurations, pour justifier la période des ventes retenue (octobre 2024 à juin 2026, avec une seule restructuration, en septembre 2025), et vérifier avec la fréquentation par ligne que les lignes avec le plus de bus sont aussi les plus utilisées.
 
 ### Producteur et lien
 
@@ -244,14 +250,16 @@ Lignes les plus fréquentées en 2024 : ligne 10 (2,2 millions de voyages), trol
 - Fréquentation : un chiffre par an et par ligne.
 - Restructurations : datées au mois près.
 
-Chaque rapport compte 220 à 300 pages. Nous en utilisons 4 passages :
+Chaque rapport compte 240 à 301 pages. Nous en utilisons 6 passages :
 
 | Rapport | Page du PDF | Contenu |
 |---|---|---|
 | 2022 | 32 | Phase 2 de la restructuration, à la rentrée 2022 |
 | 2023 | 30 | Phase 3 : partie 1 en septembre 2023, partie 2 en janvier 2024 |
+| 2025 | 30 | Limites des données 2025 : 25,1 % de validations non rattachées et gratuité du week-end depuis le 1er juillet 2025 |
 | 2025 | 31 | Nombre de voyages par ligne, 2024 et 2025 |
 | 2025 | 56 | Phase 4 : lignes supprimées et créées à la rentrée 2025 |
+| 2025 | 58 | Démarrage de la nouvelle billettique : plus de 40 % d'absence de remontées de validations |
 
 ### Format et accès
 

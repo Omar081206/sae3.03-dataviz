@@ -7,9 +7,9 @@ Statut : traitée
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
 - **Espace :** tout le réseau TCL de Limoges Métropole.
-- **Centre-ville :** la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle), qui couvre à peu près l'intérieur des boulevards (voir [SOURCES.md](../SOURCES.md), fiche S2). On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes, pour ne pas choisir un centre qui favorise d'avance la thèse.
+- **Centre-ville :** la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle), qui englobe l'hypercentre tout en débordant au sud de la Vienne car l'hôtel de ville est au bord sud des boulevards (voir [SOURCES.md](../SOURCES.md), fiche S2). On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes, pour ne pas choisir un centre qui favorise d'avance la thèse.
 - **Temps :** un jour ordinaire de semaine en période scolaire, dans la version actuelle des horaires (novembre 2026).
-- **Ce qu'on mesure :** le nombre de passages de bus à chaque arrêt dans la journée (bus où l'on peut monter), regroupés par anneau de distance à l'hôtel de ville : 0-1 km, 1-2 km, 2-3 km, 3-5 km, plus de 5 km.
+- **Ce qu'on mesure :** le nombre de passages de bus à chaque arrêt dans la journée (bus où l'on peut monter). Un arrêt est une zone d'arrêt au sens de l'usager (533 dans le réseau actuel) : on additionne les passages de ses quais (voir SOURCES.md, fiche S2). Les arrêts sont regroupés par anneau de distance à l'hôtel de ville : 0-1 km, 1-2 km, 2-3 km, 3-5 km, plus de 5 km.
 - **Critère pour trancher :**
   - Confirmée si le centre-ville a nettement plus de passages par arrêt que le reste du réseau (au moins le double) et si le nombre de passages par arrêt diminue quand on s'éloigne du centre.
   - Nuancée si le centre a plus de passages par arrêt, mais moins du double, ou si un autre anneau a autant de passages que lui.
@@ -30,7 +30,7 @@ Statut : traitée
 | Barres : passages moyens par arrêt selon l'anneau de distance | Donne un chiffre précis par anneau, tranche directement | Ne montre pas la géographie |
 | Carte de chaleur | Visuellement forte | Dépend beaucoup du réglage du lissage, peu lisible en chiffres |
 
-**Choix retenu :** la carte des arrêts et les barres par anneau, côte à côte. La carte montre où est l'offre, les barres donnent les chiffres pour trancher. Interaction : un curseur pour changer le rayon du centre-ville (1, 1,5 ou 2 km), pour vérifier que la conclusion ne dépend pas de la limite choisie, et le survol d'un arrêt pour voir son nom et son nombre de passages.
+**Choix retenu :** la carte des arrêts et les barres par anneau, côte à côte. La carte montre où est l'offre, les barres donnent les chiffres pour trancher. Interaction : un curseur pour changer le rayon du centre-ville (1, 1,5 ou 2 km) — qui ajuste la limite du premier anneau (« centre-ville », 0–r km) et recalcule la comparaison centre / reste du réseau — pour vérifier que la conclusion ne dépend pas de la limite choisie, et le survol d'un arrêt pour voir son nom et son nombre de passages.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
@@ -53,3 +53,8 @@ Statut : traitée
 - **Décision :** le centre-ville est la zone à moins de 1 km de l'hôtel de ville ; on compare le nombre moyen de passages par arrêt selon la distance au centre, un jour de semaine en période scolaire.
 - **Alternatives écartées :** le périmètre officiel Action cœur de ville (pas disponible en fichier de données) ; un centre placé à la place Winston-Churchill (cela favoriserait la thèse d'avance) ; le total des passages par zone (les zones plus grandes ont plus d'arrêts) ; une comparaison avec la population par quartier (hors du sujet de la thèse, décision D-003).
 - **Raison :** un cercle autour de l'hôtel de ville est simple à calculer et à expliquer, et le curseur de rayon permet de montrer que la conclusion ne dépend pas de cette limite.
+
+### T3-002 — 2026-12-09 15:28 — Précision : un arrêt = une zone d'arrêt
+- **Décision :** compter les passages par zone d'arrêt (533), en additionnant les passages des quais de chaque zone, et non par quai (1 116).
+- **Alternatives écartées :** compter par quai (une grande zone comme la place Churchill compte de nombreux quais : chaque quai aurait peu de passages, et le centre paraîtrait moins desservi qu'il ne l'est pour un usager).
+- **Raison :** l'usager attend son bus à un arrêt, pas à un quai précis. Le même mot « arrêt » désignait jusqu'ici trois chiffres différents (1 649, 1 100 et 529) : on fixe un seul sens dans tout le projet.

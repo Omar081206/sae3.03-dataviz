@@ -14,27 +14,31 @@ Paquet : **Mobilités et territoire**.
 
 ## Décisions communes
 
-### D-001 — AAAA-MM-JJ HH:MM — Classement des thèses par difficulté
-- **Décision :**
-- **Alternatives écartées :**
-- **Raison :**
+### D-001 — 2026-12-07 15:30 — Classement des thèses par difficulté
+- **Décision :** classer les quatre thèses retenues de la plus difficile à la plus simple : Thèse 2, Thèse 3, Thèse 5, Thèse 1 (justification détaillée ci-dessous).
+- **Alternatives écartées :** suivre l'ordre numérique du sujet (ne reflète pas la complexité réelle) ou classer la thèse 4 (écartée en D-004).
+- **Raison :** hiérarchiser le travail en identifiant les thèses qui demandent un croisement de sources (T2) ou un choix de périmètre (T3) avant les analyses sur une source principale (T5, T1).
 
-### D-002 — AAAA-MM-JJ HH:MM — Stack technique transverse
-- **Décision :**
-- **Alternatives écartées :**
-- **Raison :**
+### D-002 — 2026-12-07 15:35 — Stack technique transverse
+- **Décision :** Python (modules standard : `csv`, `datetime`, `math`, `statistics`) pour les scripts de préparation reproductibles dans `scripts/`, et HTML5 / CSS3 / JavaScript avec D3.js (SVG) pour le récit interactif dans `site/`.
+- **Alternatives écartées :** pandas/Jupyter (dépendances lourdes non nécessaires pour ces volumes) ; bibliothèques de graphiques clés en main comme Chart.js (moins adaptées aux visualisations sur mesure et aux cartes SVG exigées par le sujet).
+- **Raison :** zéro dépendance externe côté préparation (reproductibilité maximale) et contrôle complet sur les graphiques sur mesure, les interactions et l'accessibilité côté site.
 
 ### D-003 — 2026-12-07 16:45 — Choix des sources (T1, T2, T3, T5)
-- **Décision :** retenir trois sources, toutes en données brutes à manipuler nous-mêmes : S1 Demandes de valeurs foncières géolocalisées (DGFiP / Etalab) pour T1 et T2 ; S2 horaires théoriques du réseau TCL au format GTFS, version actuelle et archives de transport.data.gouv.fr, pour T2, T3 et T5 ; S3 calendrier scolaire zone A (Éducation nationale) pour T5. Critères de choix : source professionnelle, impartiale et récente. Détail dans [SOURCES.md](../SOURCES.md).
+- **Décision :** retenir trois sources en données brutes à manipuler nous-mêmes : S1 Demandes de valeurs foncières géolocalisées (DGFiP / Etalab) pour T1 et T2 ; S2 horaires théoriques du réseau TCL au format GTFS, version actuelle et archives de transport.data.gouv.fr, pour T2, T3 et T5 ; S3 calendrier scolaire zone A (Éducation nationale) pour T5. Critères de choix : source professionnelle, impartiale et récente. Détail dans [SOURCES.md](../SOURCES.md) (complété par S4 en D-005).
 - **Alternatives écartées :** la carte explore.data.gouv.fr/immobilier (représentation déjà exploitée, pas des données brutes) ; le DVF brut de la DGFiP (sans coordonnées, nécessaires pour T2) ; les indices Notaires-INSEE (pas de détail par vente ni à l'échelle de Limoges) ; les fiches horaires PDF du site TCL (non exploitables) ; les contours IRIS (IGN) et la population par IRIS (INSEE), inutiles avec l'approche simple de T3 sans rapport à la population ; la liste des jours fériés (calendrier.api.gouv.fr), inutile en comparant des jours de semaine ordinaires, les jours fériés se repérant directement dans le GTFS.
-- **Raison :** ces trois sources suffisent à trancher les quatre thèses traitées, viennent d'organismes publics, sont exhaustives et à jour (DVF livré le 2026-10-20, GTFS régénéré le 2026-12-07, calendrier jusqu'en 2027-2028). Le GTFS archivé couvre toute la période sept. 2025 → sept. 2026 nécessaire à T5.
+- **Raison :** ces trois sources suffisent à trancher les quatre thèses traitées, viennent d'organismes publics, sont exhaustives et à jour (DVF livré le 2026-10-20, dernière version GTFS publiée le 2026-11-20 et téléchargée le 2026-12-07, calendrier jusqu'en 2027-2028). Le GTFS archivé couvre toute l'année scolaire 2025-2026 (01/09/2025 → 31/08/2026) nécessaire à T5.
 
 
-### D-004 — 2026-12-07 15:38 — Abandon de la thèse 4
-
-- **Décision :** on ne traite pas la thèse 4 (« Toutes les lignes du réseau de bus de Limoges ne se valent pas »). On garde les thèses 1, 2, 3 et 5, le sujet en demandant au moins 4 sur 5. Détail dans (these-4.md).
+### D-004 — 2026-12-07 16:50 — Abandon de la thèse 4
+- **Décision :** on ne traite pas la thèse 4 (« Toutes les lignes du réseau de bus de Limoges ne se valent pas »). On garde les thèses 1, 2, 3 et 5, le sujet en demandant au moins 4 sur 5. Détail dans [these-4.md](these-4.md).
 - **Alternatives écartées :** traiter la thèse en gardant un seul critère, la fréquence des bus. Ce choix serait arbitraire et le résultat connu d'avance.
-- **Raison :** « se valoir » est flou. Les critères qui comptent pour un usager, la fréquentation et la ponctualité, n'ont aucune donnée ouverte. Avec ce qu'on peut mesurer (les horaires GTFS), la thèse est vraie d'avance et ferait doublon avec la thèse 3.
+- **Raison :** « se valoir » est flou. Les critères qui comptent le plus pour un usager (ponctualité par ligne, fréquentation exploitable en données ouvertes) font défaut : aucune donnée de ponctualité par ligne n'est publiée, et les rapports PDF de la STCLM (ajoutés ensuite en S4) ne donnent qu'une fréquentation annuelle par ligne fiable pour 2024 (2025 étant inexploitable). Avec les seuls horaires GTFS, la thèse serait vraie d'avance et ferait doublon avec la thèse 3.
+
+### D-005 — 2026-12-08 14:07 — Ajout de la source S4 (rapports annuels STCLM)
+- **Décision :** ajouter S4 (rapports annuels du délégataire STCLM 2022, 2023 et 2025, publiés en PDF par Limoges Métropole) comme source de contexte pour T2 et T5. Détail dans [SOURCES.md](../SOURCES.md).
+- **Alternatives écartées :** se contenter du GTFS seul (ne donne ni la fréquentation par ligne ni les dates des restructurations antérieures à octobre 2024).
+- **Raison :** S4 permet de dater les phases 2, 3 et 4 de restructuration du réseau (justifiant la période retenue pour T2 et la stabilité du réseau sur T5) et de vérifier sur 2024 que les lignes les plus fréquentes sont aussi les plus fréquentées.
 
 
 ### Classement des thèses par difficulté (du plus au moins dur)
@@ -51,6 +55,6 @@ La thèse 2 est la plus difficile parce que c'est la seule qui croise deux sourc
 
 La thèse 3 vient ensuite parce qu'il faut décider ce qu'est le « centre-ville ». La thèse ne le précise pas, et aucun périmètre n'est disponible sous forme de données. On doit donc fixer nous-mêmes une limite et la justifier, et le résultat peut changer selon l'endroit où on la place.
 
-La thèse 5 pose une question claire : y a-t-il moins de bus pendant les vacances ? La difficulté est de comparer des jours comparables, par exemple des jours de semaine en période scolaire et pendant les vacances, sans jours fériés, sur une période d'un an fixée à l'avance (septembre 2025 à septembre 2026).
+La thèse 5 pose une question claire : y a-t-il moins de bus pendant les vacances ? La difficulté est de comparer des jours comparables, par exemple des jours de semaine en période scolaire et pendant les vacances, sans jours fériés, sur une période d'un an fixée à l'avance (du 01/09/2025 au 31/08/2026).
 
-La thèse 1 est la plus simple. Elle n'utilise qu'une source (DVF) et un calcul : le prix médian au m² par année. Il faut quand même faire attention au choix de la période, au mélange de maisons et d'appartements qui varie d'une année à l'autre, et à l'inflation.
+La thèse 1 est la plus simple. Elle n'utilise qu'une source (DVF) et un calcul : le prix médian au m² par semestre. Il faut quand même faire attention au choix de la période, au mélange de maisons et d'appartements qui varie d'un semestre à l'autre, et à l'inflation.

@@ -9,16 +9,16 @@ Statut : traitée
 - **Espace :** la commune de Limoges (code 87085), sans les communes voisines.
 - **Temps :** toutes les ventes disponibles, du 01/07/2021 au 30/06/2026, découpées par semestre (10 semestres). Le DVF ne remonte pas avant juillet 2021.
 - **Ce qu'on mesure :** le prix médian au m² des logements vendus, séparément pour les maisons et pour les appartements. On ne mélange pas les deux, car leur part dans les ventes change d'un semestre à l'autre et ferait bouger le prix moyen sans que les prix changent.
-- **Critère pour trancher :** on compare les 12 derniers mois (juillet 2025 à juin 2026) aux 12 mois d'avant.
-  - Confirmée si le prix médian au m² baisse pour les maisons et pour les appartements.
-  - Nuancée si un seul des deux baisse, ou si les prix sont plus bas qu'au plus haut de la période mais ne baissent plus sur la dernière année.
-  - Réfutée si les deux montent ou restent stables (écart de moins de 2 %).
+- **Critère pour trancher :** on compare les 12 derniers mois (juillet 2025 à juin 2026) aux 12 mois d'avant (seuil de significativité fixé à 2 %).
+  - Confirmée si le prix médian au m² baisse d'au moins 2 % pour les maisons et pour les appartements.
+  - Nuancée si un seul des deux types baisse d'au moins 2 %, ou si les deux sont stables (variation inférieure à 2 %) tout en restant nettement en dessous du pic de la période.
+  - Réfutée si les deux types montent (≥ +2 %) ou restent stables (variation < 2 %) sans recul par rapport au pic de la période.
 - Les prix sont en euros courants, sans correction de l'inflation.
 
 ## 2. Données retenues et justification
 
 - **S1, DVF géolocalisées** (voir [SOURCES.md](../SOURCES.md)) : c'est la seule source qui donne toutes les ventes avec leur prix et leur surface à l'échelle de Limoges.
-- On garde les ventes (nature « Vente ») d'un seul logement, maison ou appartement, avec un prix et une surface renseignés : 9 760 ventes. Les ventes de plusieurs logements n'ont qu'un prix global, on ne peut pas en tirer un prix au m².
+- On garde les ventes (nature « Vente ») d'un seul logement, maison ou appartement, avec un prix et une surface renseignés : 9 709 ventes. Les ventes de plusieurs logements n'ont qu'un prix global, on ne peut pas en tirer un prix au m².
 - On prend la médiane et non la moyenne, pour que quelques ventes très chères ou très bon marché ne faussent pas le résultat.
 
 ## 3. Visualisations envisagées et choix retenu
@@ -52,3 +52,8 @@ Statut : traitée
 - **Décision :** mesurer le prix médian au m² par semestre, de juillet 2021 à juin 2026, séparément pour les maisons et les appartements, et trancher en comparant les 12 derniers mois aux 12 mois d'avant.
 - **Alternatives écartées :** le prix moyen (trop sensible aux ventes extrêmes) ; maisons et appartements mélangés (leur part change d'un semestre à l'autre) ; des prix corrigés de l'inflation (il faudrait une source en plus, et la thèse parle des prix tels qu'ils sont affichés).
 - **Raison :** c'est la mesure la plus simple qui reste juste malgré le mélange des types de logement, sur toute la période que le DVF couvre.
+
+### T1-002 — 2026-12-10 09:42 — Précision des seuils de verdict
+- **Décision :** appliquer explicitement le seuil de 2 % aux trois cas du verdict (confirmée, nuancée, réfutée) pour éviter tout chevauchement si une variation se situe entre 0 % et -2 %.
+- **Alternatives écartées :** laisser le critère « confirmée » sans seuil alors que « réfutée » comporte un seuil de 2 %.
+- **Raison :** les trois issues doivent former une partition sans ambiguïté avant l'exécution.

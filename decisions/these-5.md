@@ -7,18 +7,18 @@ Statut : traitée
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
 - **Espace :** tout le réseau TCL de Limoges Métropole.
-- **Temps :** du 01/09/2025 au 06/09/2026, soit une année scolaire complète avec toutes ses vacances. La période commence juste après la restructuration du réseau de septembre 2025, donc tout se passe sur le même réseau (voir [SOURCES.md](../SOURCES.md), fiches S2 et S4).
+- **Temps :** du 01/09/2025 au 31/08/2026, soit exactement l'année scolaire 2025-2026 avec toutes ses vacances. La période commence juste après la restructuration du réseau de septembre 2025, donc tout se passe sur le même réseau (voir [SOURCES.md](../SOURCES.md), fiches S2 et S4).
 - **Ce qu'on mesure :** le nombre de courses de bus (un bus qui fait un trajet d'un bout à l'autre de sa ligne) prévues chaque jour.
-- **Jours comparés :** uniquement les jours de semaine (lundi à vendredi), sans les jours fériés. Le samedi et le dimanche ont leurs propres horaires toute l'année, les mélanger fausserait la comparaison.
-- **Critère pour trancher :** on compare la moyenne des courses par jour de semaine pendant chaque période de vacances (Toussaint, Noël, hiver, printemps, été) à la moyenne en période scolaire.
-  - Confirmée si l'offre baisse d'au moins 25 % pendant toutes les vacances.
-  - Nuancée si elle baisse pendant toutes les vacances, mais d'au moins 25 % seulement pour certaines.
-  - Réfutée si la baisse est inférieure à 10 % ou absente.
+- **Jours comparés :** uniquement les jours de semaine (lundi à vendredi), sans les jours fériés. Le samedi et le dimanche ont leurs propres horaires toute l'année, les mélanger fausserait la comparaison. Le vendredi du pont de l'Ascension (15/05/2026, présent dans S3) est exclu de la période scolaire et traité à part (horaires de vacances). Le lundi 31/08/2026 reste classé dans les vacances d'été selon S3, en signalant que le réseau TCL reprend déjà les horaires scolaires dès ce jour (pré-rentrée des enseignants).
+- **Critère pour trancher :** on compare la moyenne des courses par jour de semaine pendant chaque grande période de vacances (Toussaint, Noël, hiver, printemps, été) à la moyenne en période scolaire.
+  - Confirmée si l'offre baisse d'au moins 25 % pendant toutes les grandes périodes de vacances.
+  - Nuancée si l'offre baisse d'au moins 10 % sur au moins une période de vacances, sans atteindre 25 % partout (par exemple baisse ≥ 25 % en été seulement, ou baisse comprise entre 10 % et 24 %).
+  - Réfutée si la baisse est inférieure à 10 % (ou absente) sur toutes les périodes de vacances.
 - Le seuil de 25 % traduit « fortement » : une baisse d'un quart, c'est un bus sur quatre en moins, ce qu'un usager remarque.
 
 ## 2. Données retenues et justification
 
-- **S2, GTFS du réseau TCL, versions archivées** : les horaires prévus pour chaque jour de la période. Pour chaque jour, on prend la dernière version publiée avant ce jour. Les 17 versions publiées entre juillet 2025 et septembre 2026 couvrent tous les jours, sans trou.
+- **S2, GTFS du réseau TCL, versions archivées** : les horaires prévus pour chaque jour de la période. Pour chaque jour, on prend la dernière version publiée avant ce jour. Les 13 versions publiées entre le 27/08/2025 et le 17/08/2026 couvrent tous les jours, sans trou.
 - **S3, calendrier scolaire** : pour classer chaque jour en vacances ou en période scolaire (zone A, académie de Limoges).
 - **S4, rapports de l'exploitant** : pour dater la restructuration de septembre 2025 et vérifier que la période est stable.
 - On mesure l'offre (le nombre de bus) et pas la fréquentation : c'est ce que dit la thèse, et il n'existe aucun chiffre de fréquentation par mois ou par période de vacances (S4).
@@ -42,7 +42,7 @@ Statut : traitée
 
 ## 5. Choix techniques (stack, librairies, justification)
 
-- **Préparation des données :** script Python avec les modules standard (`csv`, `datetime`). Pour chaque jour, il lit le calendrier de la bonne version du GTFS, compte les courses et ajoute le type de jour (vacances ou période scolaire, férié ou non). Le résultat tient dans un petit fichier CSV d'environ 370 lignes.
+- **Préparation des données :** script Python avec les modules standard (`csv`, `datetime`). Pour chaque jour, il lit le calendrier de la bonne version du GTFS, compte les courses et ajoute le type de jour (vacances ou période scolaire, férié ou non). Le résultat tient dans un petit fichier CSV de 365 lignes, une par jour.
 - **Visualisation :** D3.js pour la courbe et les barres, avec l'interaction sur les jours affichés et le survol.
 
 ## 6. Après exécution : pronostic vs résultats
@@ -55,3 +55,13 @@ Statut : traitée
 - **Décision :** comparer le nombre moyen de courses par jour de semaine pendant chaque période de vacances à celui de la période scolaire, du 01/09/2025 au 06/09/2026 ; « fortement » veut dire une baisse d'au moins 25 %.
 - **Alternatives écartées :** compter tous les jours, week-ends compris (leurs horaires sont différents toute l'année) ; une période à cheval sur la restructuration de septembre 2025 (on comparerait deux réseaux différents) ; mesurer la fréquentation (aucun chiffre par période de vacances n'existe).
 - **Raison :** une année scolaire complète contient toutes les vacances une fois, sur un réseau stable, et les jours de semaine sont les seuls comparables entre période scolaire et vacances.
+
+### T5-002 — 2026-12-09 15:24 — Modification du plan : fin de la période au 31/08/2026
+- **Décision :** arrêter la période au 31/08/2026 au lieu du 06/09/2026 (remplace la fin de période de T5-001).
+- **Alternatives écartées :** garder le 06/09/2026 (les jours du 01 au 06/09/2026 sont déjà la rentrée 2026-2027, et ils dépendent de la version du 02/09/2026, qui n'a pas de fichier `calendar_dates` pour les exceptions).
+- **Raison :** la période correspond exactement à l'année scolaire 2025-2026, et elle n'utilise que des versions complètes du GTFS (13 versions, du 27/08/2025 au 17/08/2026).
+
+### T5-003 — 2026-12-10 09:42 — Précision des critères de verdict, du pont de l'Ascension et du 31/08/2026
+- **Décision :** couvrir tous les cas possibles dans les critères de verdict (notamment les baisses entre 10 % et 24 % ou limitées à certaines périodes), exclure le vendredi du pont de l'Ascension (15/05/2026) de la moyenne scolaire pour le traiter à part, et signaler la reprise anticipée des horaires scolaires TCL dès le lundi 31/08/2026.
+- **Alternatives écartées :** laisser le pont de l'Ascension dans la période scolaire (cela tirerait sa moyenne vers le bas) ; laisser un trou entre 10 % et 25 % dans les critères de verdict.
+- **Raison :** aligner exactement T5 sur le calendrier S3 et garantir que les trois verdicts possibles couvrent tous les résultats observables.
