@@ -7,7 +7,7 @@ Statut : traitée
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
 - **Espace :** les ventes de logements dans la commune de Limoges (code 87085). Les arrêts pris en compte sont tous ceux du réseau TCL, y compris dans les communes voisines, pour les logements situés au bord de Limoges.
-- **Temps :** ventes du 01/10/2024 au 30/06/2026 (21 mois), la période où les 7 lignes fréquentes ne changent pas (S2). Réseau de bus de novembre 2026, sur un jour ordinaire de semaine en période scolaire.
+- **Temps :** ventes du 01/10/2024 au 30/06/2026 (21 mois), la période où les 7 lignes fréquentes ne changent pas (S2). Réseau de bus du mardi 24/11/2026 (version publiée le 20/11/2026), un jour ordinaire de semaine en période scolaire.
 - **Ligne fréquente :** une ligne qui passe au moins 4 fois par heure dans un sens (un bus toutes les 15 minutes ou moins) entre 7 h et 19 h, en semaine de période scolaire.
 - **Proche :** à moins de 300 m à vol d'oiseau d'un arrêt de ligne fréquente, soit environ 4 minutes à pied.
 - **Comparaison :** prix médian au m² des logements proches d'une ligne fréquente contre celui des autres logements, maisons et appartements confondus, et à distance égale du centre-ville (4 anneaux autour de l'hôtel de ville : 0-1 km, 1-2 km, 2-3 km, plus de 3 km). Regrouper au-delà de 3 km évite un anneau 4-5 km avec trop peu de ventes proches (5 ventes seulement). Comparer à distance égale du centre évite de confondre l'effet du bus avec l'effet du centre, où passent la plupart des lignes fréquentes.
@@ -19,10 +19,10 @@ Statut : traitée
 
 ## 2. Données retenues et justification
 
-- **S1, DVF géolocalisées** : prix, surface et position GPS de chaque vente. On garde les 3 251 ventes d'un seul logement faites sur la période, moins les 5 sans coordonnées.
+- **S1, DVF géolocalisées** : prix, surface et position GPS de chaque vente. On garde les 3 251 ventes d'un seul logement faites sur la période, moins les 5 sans coordonnées, soit 3 246 ventes.
 - **S2, GTFS du réseau TCL** : position des arrêts et horaires, pour repérer les lignes fréquentes.
 - **S4, rapports de l'exploitant** : la fréquentation par ligne en 2024 sert à vérifier que les lignes avec le plus de bus sont aussi les plus utilisées.
-- **Réseau qui change pendant la période des ventes :** les archives des horaires remontent à décembre 2021, mais le réseau a été restructuré en 2022 et en 2023-2024 (S4). Pour les ventes plus anciennes (66 % des ventes de 2021 à 2026), il faudrait comparer les ventes à plusieurs réseaux différents : ces ventes sont écartées. Sur la période retenue, il y a une restructuration (septembre 2025), mais les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau, 6 zones d'arrêt sur 529 ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (533 zones en novembre 2026) ; sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2) (S2). On utilise le réseau actuel et on écarte uniquement les ventes situées à moins de 300 m de ces 4 arrêts modifiés des lignes fréquentes.
+- **Réseau qui change pendant la période des ventes :** les archives des horaires remontent à décembre 2021, mais le réseau a été restructuré en 2022 et en 2023-2024 (S4). Pour les ventes plus anciennes (66 % des ventes de 2021 à 2026), il faudrait comparer les ventes à plusieurs réseaux différents : ces ventes sont écartées. Sur la période retenue, il y a une restructuration (septembre 2025), mais les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau, 6 zones d'arrêt sur 529 ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (533 zones en novembre 2026) ; sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2) (S2). On utilise le réseau actuel et on écarte uniquement les ventes situées à moins de 300 m de ces 4 arrêts modifiés des lignes fréquentes : aucune vente n'est concernée (la plus proche est à 385 m).
 
 ## 3. Visualisations envisagées et choix retenu
 
@@ -32,7 +32,7 @@ Statut : traitée
 | Carte des ventes colorées par prix, avec les lignes fréquentes | Montre où sont les ventes chères et les lignes | On ne peut pas lire un écart de prix sur une carte |
 | Barres groupées : prix médian « proche » / « pas proche », par anneau de distance au centre | Compare à distance égale du centre, se lit directement | Demande d'expliquer les anneaux |
 
-**Choix retenu :** les barres groupées par anneau, avec le nombre de ventes sous chaque barre. Une petite carte à côté montre les lignes fréquentes et les anneaux, pour expliquer la méthode. Interaction : changer le rayon « proche » (200, 300 ou 500 m) comme test de sensibilité — le seuil principal pour trancher reste 300 m (T2-001), 500 m ne servant qu'à vérifier si l'écart résiste à un rayon plus large.
+**Choix retenu :** les barres groupées par anneau, avec le nombre de ventes sous chaque barre. Une petite carte à côté montre les lignes fréquentes et les anneaux, pour expliquer la méthode. Interaction : changer le rayon « proche » (200, 300 ou 500 m) comme test de sensibilité — le seuil principal pour trancher reste 300 m (T2-001), 500 m ne servant qu'à vérifier si l'écart résiste à un rayon plus large. Un anneau où un groupe compte moins de 15 ventes n'est pas comparé : à 500 m, c'est le cas de l'anneau 0-1 km, qui n'a plus aucune vente « pas proche ».
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
@@ -80,3 +80,8 @@ Statut : traitée
 - **Décision :** fixer 4 anneaux autour de l'hôtel de ville (0-1 km, 1-2 km, 2-3 km, plus de 3 km) avec un minimum de 15 ventes par groupe, chiffrer le critère de verdict sur ces 4 anneaux (confirmée ≥ 3/4 sans écart inverse ≥ 5 %, nuancée 1-2/4 ou 3/4 avec écart inverse, réfutée 0/4), et préciser qu'on écarte uniquement les ventes à moins de 300 m des 4 arrêts modifiés sur les 7 lignes fréquentes (3 perdus, 1 ajouté).
 - **Alternatives écartées :** découper par tranches de 1 km jusqu'à 5 km et plus (l'anneau 4-5 km n'a que 5 ventes proches, trop peu pour une médiane fiable) ; laisser « la plupart des anneaux » sans chiffre ; écarter les 7 arrêts modifiés de tout le réseau (dont 3 hors lignes fréquentes, sans effet sur la distance aux lignes fréquentes).
 - **Raison :** chaque anneau garde un effectif suffisant (au moins 19 ventes par groupe), les trois verdicts forment une partition sans ambiguïté comme pour T1 et T5, et le filtre sur les arrêts modifiés est exactement aligné sur les 7 lignes fréquentes.
+
+### T2-007 — 2026-12-10 11:25 — Correction de T2-006 et précisions
+- **Décision :** corriger T2-006 : sur les 7 arrêts modifiés de tout le réseau, 3 sont sur les lignes fréquentes et 4 en dehors (La Châtaigneraie, Uzurat, Pont Saint-Etienne, Les Renardières). Aucune vente n'est à moins de 300 m des 4 arrêts modifiés des lignes fréquentes : 3 246 ventes sont comparées. Le réseau est celui du mardi 24/11/2026. Un anneau où un groupe compte moins de 15 ventes n'est pas comparé, aussi dans le test à 200 ou 500 m.
+- **Alternatives écartées :** retirer le test à 500 m (il reste utile dans les anneaux 1-2 km, 2-3 km et plus de 3 km).
+- **Raison :** les chiffres du journal correspondent aux données, et le test de sensibilité suit la même règle d'effectif que le verdict.

@@ -7,9 +7,9 @@ Statut : traitée
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
 - **Espace :** tout le réseau TCL de Limoges Métropole.
-- **Temps :** du 01/09/2025 au 31/08/2026, soit exactement l'année scolaire 2025-2026 avec toutes ses vacances. La période commence juste après la restructuration du réseau de septembre 2025, donc tout se passe sur le même réseau (voir [SOURCES.md](../SOURCES.md), fiches S2 et S4).
+- **Temps :** du 01/09/2025 au 31/08/2026, soit exactement l'année scolaire 2025-2026 avec toutes ses vacances. La période commence juste après la restructuration du réseau de septembre 2025, donc tout se passe sur le même réseau ; seuls changements : la fin des lignes 14, 21 et 22 en octobre 2025 et l'ajout de la ligne AERO en mars 2026 (voir [SOURCES.md](../SOURCES.md), fiches S2 et S4).
 - **Ce qu'on mesure :** le nombre de courses de bus (un bus qui fait un trajet d'un bout à l'autre de sa ligne) prévues chaque jour.
-- **Jours comparés :** uniquement les jours de semaine (lundi à vendredi), sans les jours fériés. Le samedi et le dimanche ont leurs propres horaires toute l'année, les mélanger fausserait la comparaison. Le vendredi du pont de l'Ascension (15/05/2026, présent dans S3) est exclu de la période scolaire et traité à part (horaires de vacances). Le lundi 31/08/2026 reste classé dans les vacances d'été selon S3, en signalant que le réseau TCL reprend déjà les horaires scolaires dès ce jour (pré-rentrée des enseignants).
+- **Jours comparés :** uniquement les jours de semaine (lundi à vendredi), sans les jours fériés (repérés dans S2 : ils ont l'offre d'un dimanche, voir SOURCES.md). Le samedi et le dimanche ont leurs propres horaires toute l'année, les mélanger fausserait la comparaison. Le vendredi du pont de l'Ascension (15/05/2026, présent dans S3) est exclu de la période scolaire et traité à part (horaires de vacances). Le lundi 31/08/2026 est dans les vacances d'été selon S3, mais le réseau TCL y reprend déjà les horaires scolaires (pré-rentrée des enseignants) : comme le 15/05/2026, il est exclu des moyennes et traité à part.
 - **Critère pour trancher :** on compare la moyenne des courses par jour de semaine pendant chaque grande période de vacances (Toussaint, Noël, hiver, printemps, été) à la moyenne en période scolaire.
   - Confirmée si l'offre baisse d'au moins 25 % pendant toutes les grandes périodes de vacances.
   - Nuancée si l'offre baisse d'au moins 10 % sur au moins une période de vacances, sans atteindre 25 % partout (par exemple baisse ≥ 25 % en été seulement, ou baisse comprise entre 10 % et 24 %).
@@ -65,3 +65,8 @@ Statut : traitée
 - **Décision :** couvrir tous les cas possibles dans les critères de verdict (notamment les baisses entre 10 % et 24 % ou limitées à certaines périodes), exclure le vendredi du pont de l'Ascension (15/05/2026) de la moyenne scolaire pour le traiter à part, et signaler la reprise anticipée des horaires scolaires TCL dès le lundi 31/08/2026.
 - **Alternatives écartées :** laisser le pont de l'Ascension dans la période scolaire (cela tirerait sa moyenne vers le bas) ; laisser un trou entre 10 % et 25 % dans les critères de verdict.
 - **Raison :** aligner exactement T5 sur le calendrier S3 et garantir que les trois verdicts possibles couvrent tous les résultats observables.
+
+### T5-004 — 2026-12-10 11:25 — Lundi 31/08/2026 et jours fériés
+- **Décision :** exclure le lundi 31/08/2026 des moyennes et le traiter à part, comme le vendredi 15/05/2026 (remplace le classement en vacances d'été de T5-003). Un jour de semaine est férié quand il a l'offre d'un dimanche dans S2.
+- **Alternatives écartées :** garder le 31/08/2026 dans les vacances d'été (il a l'offre d'un jour d'école, ce qui ferait monter la moyenne de l'été) ; le classer en période scolaire (S3 le place dans les vacances) ; ajouter une liste officielle des jours fériés (écartée en D-003).
+- **Raison :** les deux jours où S3 et les horaires TCL ne disent pas la même chose sont traités de la même façon, et les jours fériés se repèrent sans source en plus.

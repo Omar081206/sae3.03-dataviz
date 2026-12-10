@@ -136,6 +136,7 @@ ODbL (Open Database License).
 - Ce sont les horaires **prévus** : pas de retards, pas de bus supprimés, pas de nombre de voyageurs.
 - Pour un jour donné, il faut utiliser la dernière version publiée avant ce jour.
 - Les archives commencent le 02/12/2021 : les horaires de juillet à novembre 2021 manquent.
+- Les jours fériés ne sont pas signalés comme tels : un jour férié en semaine a l'offre d'un dimanche (265 à 267 courses du 01/09/2025 au 31/08/2026, aucun bus le 1er mai), contre 1 478 à 2 133 les autres jours de semaine.
 
 #### Vérifications faites sur les archives
 
@@ -203,7 +204,7 @@ Licence Ouverte 2.0 : réutilisation libre en citant le ministère de l'Éducati
 
 - Les dates sont en heure universelle (UTC) : `2025-10-17T22:00:00+00:00` correspond au samedi 18/10/2025 à 0 h, heure de Paris. Il faut les convertir avant de les comparer aux horaires de bus.
 - Les vacances d'été apparaissent deux fois, une ligne pour les élèves et une pour les enseignants : on garde la ligne des élèves.
-- Le lundi 31/08/2026 est encore dans les vacances d'été des élèves (reprise le 01/09/2026), mais le réseau TCL repasse déjà en horaires scolaires dès ce jour (pré-rentrée des enseignants). Le pont de l'Ascension (vendredi 15/05/2026) figure bien dans S3 et bascule en horaires de vacances.
+- Le lundi 31/08/2026 est encore dans les vacances d'été des élèves (reprise le 01/09/2026), mais le réseau TCL repasse déjà en horaires scolaires dès ce jour (pré-rentrée des enseignants) : 2 128 courses, contre 1 478 les autres jours de semaine de fin août. Le pont de l'Ascension (vendredi 15/05/2026) figure bien dans S3 et bascule en horaires de vacances.
 
 ### Pourquoi celle-ci
 
@@ -242,7 +243,7 @@ Restructurations pendant nos périodes d'étude :
 |---|---|---|
 | Septembre 2022 | Phase 2 | Rapport 2022 |
 | Septembre 2023 et janvier 2024 | Phase 3 (Limoges et Panazol, puis Le Palais, Feytiat, Boisseuil, Saint-Just) | Rapport 2023 |
-| Septembre 2025 | Phase 4 : lignes 14, 21, 22 et 44 supprimées ; lignes 15, 32, R2, 45, N1 et N2 créées | Rapport 2025 |
+| Septembre 2025 | Phase 4 : lignes 14, 21, 22 et 44 supprimées ; lignes 15, 32, R2, 45, N1 et N2 créées (dans le GTFS, les lignes 14, 21 et 22 circulent jusqu'au 10/10/2025) | Rapport 2025 |
 
 Lignes les plus fréquentées en 2024 : ligne 10 (2,2 millions de voyages), trolleybus 4 (1,5 million) et 5 (1,4 million).
 

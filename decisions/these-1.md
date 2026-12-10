@@ -11,8 +11,9 @@ Statut : traitée
 - **Ce qu'on mesure :** le prix médian au m² des logements vendus, séparément pour les maisons et pour les appartements. On ne mélange pas les deux, car leur part dans les ventes change d'un semestre à l'autre et ferait bouger le prix moyen sans que les prix changent.
 - **Critère pour trancher :** on compare les 12 derniers mois (juillet 2025 à juin 2026) aux 12 mois d'avant (seuil de significativité fixé à 2 %).
   - Confirmée si le prix médian au m² baisse d'au moins 2 % pour les maisons et pour les appartements.
-  - Nuancée si un seul des deux types baisse d'au moins 2 %, ou si les deux sont stables (variation inférieure à 2 %) tout en restant au moins 2 % en dessous du pic de la période.
-  - Réfutée si les deux types montent (≥ +2 %) ou restent stables (variation < 2 %) à moins de 2 % du pic de la période.
+  - Nuancée si un seul des deux types baisse d'au moins 2 %, ou si aucun ne baisse d'au moins 2 % mais que les deux restent au moins 2 % en dessous de leur pic.
+  - Réfutée dans tous les autres cas : aucun type ne baisse d'au moins 2 %, et au moins un des deux est à moins de 2 % de son pic.
+  - Le pic est le prix médian semestriel le plus haut de la période, pour chaque type. On le compare au prix médian des 12 derniers mois.
 - Les prix sont en euros courants, sans correction de l'inflation.
 
 ## 2. Données retenues et justification
@@ -62,3 +63,8 @@ Statut : traitée
 - **Décision :** « en dessous du pic » veut dire au moins 2 % sous le prix médian le plus haut de la période.
 - **Alternatives écartées :** « nettement en dessous du pic », sans chiffre (un recul de 1 % ne donnait ni « nuancée » ni « réfutée »).
 - **Raison :** le même seuil de 2 % sert partout, et chaque résultat mène à un seul verdict.
+
+### T1-004 — 2026-12-10 11:25 — Verdict sans cas oublié
+- **Décision :** « réfutée » couvre tous les cas qui ne sont ni « confirmée » ni « nuancée », et le pic est le prix médian semestriel le plus haut de chaque type, comparé au prix médian des 12 derniers mois.
+- **Alternatives écartées :** garder les critères de T1-003 (un type stable et l'autre en hausse ne menait à aucun verdict) ; un pic calculé sur 12 mois glissants (plus long à expliquer).
+- **Raison :** chaque résultat possible mène à un seul verdict, et le pic se lit directement sur la courbe par semestre.

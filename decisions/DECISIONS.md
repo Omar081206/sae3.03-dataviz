@@ -44,7 +44,7 @@ Paquet : **Mobilités et territoire**.
 ### D-006 — 2026-12-10 10:45 — Nettoyage des ventes DVF (T1, T2)
 - **Décision :** garder les mutations de nature « Vente » qui contiennent exactement une ligne Maison ou Appartement, aucun local commercial, et un prix et une surface renseignés : 9 575 ventes. Pas de dédoublonnage des lignes répétées, pas de seuil sur le prix au m² : on résume avec la médiane.
 - **Alternatives écartées :** garder les ventes avec un local commercial (134 ventes dont le prix au m² serait faux) ; dédoublonner les maisons répétées sur plusieurs parcelles (9 760 ventes, script plus complexe, médianes quasi identiques) ; écarter les prix extrêmes (P1-P99), inutile avec la médiane.
-- **Raison :** règles simples à vérifier, et un prix au m² juste pour chaque vente gardée. Médiane 2021-S2 → 2026-S1 : 1 714 → 1 545 €/m², proche des autres variantes (−9,9 % contre −10,1 % et −10,4 %).
+- **Raison :** règles simples à vérifier, et un prix au m² juste pour chaque vente gardée. Médiane 2021-S2 → 2026-S1 : 1 714 → 1 545 €/m², proche des autres variantes (−9,9 %, contre −10,1 % en gardant les ventes avec un local commercial et −10,4 % en dédoublonnant).
 
 ### Classement des thèses par difficulté (du plus au moins dur)
 
