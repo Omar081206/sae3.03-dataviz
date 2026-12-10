@@ -30,7 +30,7 @@ Statut : traitée
 | Barres : passages moyens par arrêt selon l'anneau de distance | Donne un chiffre précis par anneau, tranche directement | Ne montre pas la géographie |
 | Carte de chaleur | Visuellement forte | Dépend beaucoup du réglage du lissage, peu lisible en chiffres |
 
-**Choix retenu :** la carte des arrêts et les barres par anneau, côte à côte. La carte montre où est l'offre, les barres donnent les chiffres pour trancher. Interaction : un curseur pour changer le rayon du centre-ville (1, 1,5 ou 2 km) — qui ajuste la limite du premier anneau (« centre-ville », 0–r km) et recalcule la comparaison centre / reste du réseau — pour vérifier que la conclusion ne dépend pas de la limite choisie, et le survol d'un arrêt pour voir son nom et son nombre de passages.
+**Choix retenu :** la carte des arrêts et les barres par anneau, côte à côte. La carte montre où est l'offre, les barres donnent les chiffres pour trancher. Interaction : un curseur pour changer le rayon du centre-ville (1, 1,5 ou 2 km) — qui déplace le cercle du centre-ville sur la carte et recalcule la comparaison centre / reste du réseau, les anneaux des barres restant fixes — pour vérifier que la conclusion ne dépend pas de la limite choisie, et le survol d'un arrêt pour voir son nom et son nombre de passages.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
@@ -58,3 +58,8 @@ Statut : traitée
 - **Décision :** compter les passages par zone d'arrêt (533), en additionnant les passages des quais de chaque zone, et non par quai (1 116).
 - **Alternatives écartées :** compter par quai (une grande zone comme la place Churchill compte de nombreux quais : chaque quai aurait peu de passages, et le centre paraîtrait moins desservi qu'il ne l'est pour un usager).
 - **Raison :** l'usager attend son bus à un arrêt, pas à un quai précis. Le même mot « arrêt » désignait jusqu'ici trois chiffres différents (1 649, 1 100 et 529) : on fixe un seul sens dans tout le projet.
+
+### T3-003 — 2026-12-10 10:45 — Anneaux fixes quand le rayon change
+- **Décision :** le curseur (1, 1,5 ou 2 km) change seulement le cercle du centre-ville et la comparaison « centre / reste du réseau ». Les anneaux des barres (0-1, 1-2, 2-3, 3-5, plus de 5 km) ne bougent pas.
+- **Alternatives écartées :** faire varier la limite du premier anneau (à 1,5 ou 2 km, il chevaucherait l'anneau 1-2 km).
+- **Raison :** les barres gardent la même échelle, et le curseur teste seulement la limite du centre.

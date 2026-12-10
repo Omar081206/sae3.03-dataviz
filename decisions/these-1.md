@@ -11,14 +11,14 @@ Statut : traitée
 - **Ce qu'on mesure :** le prix médian au m² des logements vendus, séparément pour les maisons et pour les appartements. On ne mélange pas les deux, car leur part dans les ventes change d'un semestre à l'autre et ferait bouger le prix moyen sans que les prix changent.
 - **Critère pour trancher :** on compare les 12 derniers mois (juillet 2025 à juin 2026) aux 12 mois d'avant (seuil de significativité fixé à 2 %).
   - Confirmée si le prix médian au m² baisse d'au moins 2 % pour les maisons et pour les appartements.
-  - Nuancée si un seul des deux types baisse d'au moins 2 %, ou si les deux sont stables (variation inférieure à 2 %) tout en restant nettement en dessous du pic de la période.
-  - Réfutée si les deux types montent (≥ +2 %) ou restent stables (variation < 2 %) sans recul par rapport au pic de la période.
+  - Nuancée si un seul des deux types baisse d'au moins 2 %, ou si les deux sont stables (variation inférieure à 2 %) tout en restant au moins 2 % en dessous du pic de la période.
+  - Réfutée si les deux types montent (≥ +2 %) ou restent stables (variation < 2 %) à moins de 2 % du pic de la période.
 - Les prix sont en euros courants, sans correction de l'inflation.
 
 ## 2. Données retenues et justification
 
 - **S1, DVF géolocalisées** (voir [SOURCES.md](../SOURCES.md)) : c'est la seule source qui donne toutes les ventes avec leur prix et leur surface à l'échelle de Limoges.
-- On garde les ventes (nature « Vente ») d'un seul logement, maison ou appartement, avec un prix et une surface renseignés : 9 709 ventes. Les ventes de plusieurs logements n'ont qu'un prix global, on ne peut pas en tirer un prix au m².
+- On garde les ventes (nature « Vente ») d'un seul logement, maison ou appartement, sans local commercial, avec un prix et une surface renseignés : 9 575 ventes. Les ventes de plusieurs logements n'ont qu'un prix global, on ne peut pas en tirer un prix au m².
 - On prend la médiane et non la moyenne, pour que quelques ventes très chères ou très bon marché ne faussent pas le résultat.
 
 ## 3. Visualisations envisagées et choix retenu
@@ -57,3 +57,8 @@ Statut : traitée
 - **Décision :** appliquer explicitement le seuil de 2 % aux trois cas du verdict (confirmée, nuancée, réfutée) pour éviter tout chevauchement si une variation se situe entre 0 % et -2 %.
 - **Alternatives écartées :** laisser le critère « confirmée » sans seuil alors que « réfutée » comporte un seuil de 2 %.
 - **Raison :** les trois issues doivent former une partition sans ambiguïté avant l'exécution.
+
+### T1-003 — 2026-12-10 10:45 — Écart au pic chiffré
+- **Décision :** « en dessous du pic » veut dire au moins 2 % sous le prix médian le plus haut de la période.
+- **Alternatives écartées :** « nettement en dessous du pic », sans chiffre (un recul de 1 % ne donnait ni « nuancée » ni « réfutée »).
+- **Raison :** le même seuil de 2 % sert partout, et chaque résultat mène à un seul verdict.

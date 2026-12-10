@@ -9,7 +9,7 @@ Versions téléchargées par défaut (règle : pour un jour donné, la dernière
 publiée avant ce jour) :
 - celles de chaque jour de T5, du 01/09/2025 au 31/08/2026 ;
 - celles des jours qui servent aux vérifications de SOURCES.md (voir commun.py).
-Avec --toutes : les 77 versions (environ 2,6 Mo chacune).
+Avec --toutes : les 205 versions (environ 2,6 Mo chacune).
 
 Usage : python scripts/02_telecharger_gtfs.py [--toutes] [--ecraser]
 """

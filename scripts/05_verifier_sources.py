@@ -66,11 +66,14 @@ def verifier_s1():
         ventes[l["id_mutation"]].append(l)
     verifier("ventes (id_mutation distincts)", len(ventes), 13455)
 
-    # Nettoyage décrit dans SOURCES.md : nature « Vente », un seul logement
-    # (maison ou appartement) dans la vente, prix et surface renseignés.
+    # Nettoyage décrit dans SOURCES.md et D-006 : nature « Vente », aucun local
+    # commercial, un seul logement (maison ou appartement) dans la vente, prix et
+    # surface renseignés.
     retenues = []
     for lignes_vente in ventes.values():
         if lignes_vente[0]["nature_mutation"] != "Vente":
+            continue
+        if any(l["type_local"] == "Local industriel. commercial ou assimilé" for l in lignes_vente):
             continue
         logements = [l for l in lignes_vente if l["type_local"] in ("Maison", "Appartement")]
         if len(logements) != 1:
@@ -79,10 +82,10 @@ def verifier_s1():
         if logement["valeur_fonciere"] and logement["surface_reelle_bati"]:
             retenues.append(logement)
     depuis_oct_2024 = [l for l in retenues if l["date_mutation"] >= "2024-10-01"]
-    verifier("ventes d'un seul logement après nettoyage", len(retenues), 9709)
-    verifier("dont depuis le 01/10/2024 (T2)", len(depuis_oct_2024), 3284)
-    verifier("sans coordonnées", sum(not l["longitude"] for l in retenues), 8)
-    verifier("sans coordonnées depuis le 01/10/2024", sum(not l["longitude"] for l in depuis_oct_2024), 6)
+    verifier("ventes d'un seul logement après nettoyage", len(retenues), 9575)
+    verifier("dont depuis le 01/10/2024 (T2)", len(depuis_oct_2024), 3251)
+    verifier("sans coordonnées", sum(not l["longitude"] for l in retenues), 7)
+    verifier("sans coordonnées depuis le 01/10/2024", sum(not l["longitude"] for l in depuis_oct_2024), 5)
     avant = sum(l["date_mutation"] < "2024-10-01" for l in lignes)
     verifier("part des lignes avant le 01/10/2024", f"{round(100 * avant / len(lignes))} %", "66 %")
 
@@ -169,8 +172,8 @@ def distance_m(a, b):
 def verifier_s2():
     print("\nS2 — GTFS du réseau TCL")
     versions = charger_historique()
-    verifier("versions au format GTFS", len(versions), 77)
-    verifier("première publication", versions[0]["publication"], "2024-10-03")
+    verifier("versions au format GTFS", len(versions), 205)
+    verifier("première publication", versions[0]["publication"], "2021-12-02")
     verifier("dernière publication", versions[-1]["publication"], "2026-11-20")
 
     # Dernière version

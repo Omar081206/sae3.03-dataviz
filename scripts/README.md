@@ -31,7 +31,7 @@ Un fichier déjà présent n'est pas retéléchargé. L'option `--ecraser` force
 ### Détails par source
 
 - **S1 :** les fichiers de la livraison d'octobre 2026 couvrent la France entière (plusieurs dizaines de Mo chacun, compressés). Le script les lit au fil du téléchargement et n'écrit que les lignes du code commune `87085`. Les liens sont figés sur cette livraison : une livraison plus récente donnerait d'autres chiffres (voir SOURCES.md, limites de S1).
-- **S2 :** pour un jour donné, on utilise la dernière version publiée avant ce jour. Par défaut, le script ne télécharge que les versions utiles : une pour chaque jour de T5 (du 01/09/2025 au 31/08/2026) et celles des jours qui servent aux vérifications de T2 et T3 (liste dans `commun.py`). `--toutes` télécharge les 77 versions. Les versions publiées après le 07/12/2026, date de téléchargement de SOURCES.md, sont ignorées.
+- **S2 :** pour un jour donné, on utilise la dernière version publiée avant ce jour. Par défaut, le script ne télécharge que les versions utiles : une pour chaque jour de T5 (du 01/09/2025 au 31/08/2026) et celles des jours qui servent aux vérifications de T2 et T3 (liste dans `commun.py`). `--toutes` télécharge les 205 versions. Les versions publiées après le 07/12/2026, date de téléchargement de SOURCES.md, sont ignorées.
 - **S3 :** export CSV (séparateur `;`) limité à Limoges. Les dates sont en heure universelle (UTC) : voir SOURCES.md.
 - **S4 :** les chiffres utilisés sont recopiés à la main depuis les pages citées dans SOURCES.md. Le script ne fait que télécharger les PDF.
 

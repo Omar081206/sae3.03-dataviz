@@ -18,7 +18,7 @@ Quatre sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes so
 - **T1** « Les prix des logements baissent à Limoges. »
   Usage : évolution du prix au m² des logements vendus.
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
-  Usage : prix au m² selon la distance aux arrêts des lignes fréquentes (S2), grâce aux coordonnées de chaque vente. Seulement les ventes du 01/10/2024 au 30/06/2026, la période où les archives des horaires de bus existent (voir S2).
+  Usage : prix au m² selon la distance aux arrêts des lignes fréquentes (S2), grâce aux coordonnées de chaque vente. Seulement les ventes du 01/10/2024 au 30/06/2026, la période où les lignes fréquentes ne changent pas (voir S2).
 
 ### Producteur et lien
 
@@ -53,8 +53,8 @@ Le fichier compte 40 colonnes. Nous en utilisons 9 :
 ### Format et accès
 
 - Fichiers CSV compressés, un par année (un par semestre pour 2021 et 2026), pour la France entière : on garde les lignes du code commune 87085. Les fichiers par commune du même site viennent d'une ancienne livraison (avril 2026, sans 2026) et ne sont pas utilisés.
-- Limoges sur 5 ans : 34 599 lignes, soit 13 455 ventes.
-- Après nettoyage : 9 709 ventes d'un seul logement (maison ou appartement), dont 3 284 depuis le 01/10/2024 (période de T2).
+- Limoges sur 5 ans : 34 599 lignes, soit 13 455 mutations (ventes, échanges, adjudications, expropriations).
+- Après nettoyage : 9 575 ventes d'un seul logement (maison ou appartement), sans local commercial, dont 3 251 depuis le 01/10/2024 (période de T2).
 
 ### Licence
 
@@ -64,10 +64,11 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 
 - Pas de données avant juillet 2021 dans la livraison d'octobre 2026 (fenêtre glissante de 5 ans ; les livraisons antérieures, comme l'archive d'avril 2026, couvrent des périodes plus anciennes).
 - La DGFiP publie deux livraisons par an (avril et octobre) qui retraitent rétroactivement l'ensemble des 5 années (actes tardifs et corrections ; `id_mutation` n'est pas stable d'une livraison à l'autre). Tous nos chiffres reposent uniquement sur la livraison d'octobre 2026.
-- Une vente de plusieurs logements n'a qu'un prix global, donc pas de prix au m² par logement : ces ventes sont écartées.
+- Une vente de plusieurs logements n'a qu'un prix global, donc pas de prix au m² par logement : ces ventes sont écartées. Une maison sur plusieurs parcelles apparaît sur plusieurs lignes : sa vente est écartée aussi.
+- Une vente qui contient un local commercial est écartée : son prix inclut le commerce, dont la surface n'est pas comptée.
 - Rien sur l'état du bien, son étage ou son étiquette énergie.
-- Les ventes apparaissent avec environ 6 mois de retard.
-- 8 ventes de logement n'ont pas de coordonnées (6 depuis le 01/10/2024) et ne peuvent pas servir pour T2.
+- Les données sont publiées deux fois par an, 4 à 10 mois après la vente (livraison d'octobre 2026 : ventes jusqu'au 30/06/2026).
+- 7 ventes de logement n'ont pas de coordonnées (5 depuis le 01/10/2024) et ne peuvent pas servir pour T2.
 
 ### Pourquoi celle-ci
 
@@ -85,7 +86,7 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
   Usage : repérer les arrêts desservis par des lignes fréquentes.
 - **T3** « Le réseau de bus de Limoges concentre son offre dans le centre-ville. »
   Usage : compter les passages de bus selon la distance au centre-ville.
-  Définition du centre-ville : la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle, latitude 45,8271, longitude 1,2594, d'après la Base Adresse Nationale). Ce cercle englobe l'hypercentre (place Winston-Churchill à ~640 m, gare des Bénédictins à ~870 m) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; dans T3, le rayon est aussi testé à 1,5 et 2 km.
+  Définition du centre-ville : la zone à moins de 1 km de l'hôtel de ville (place Léon-Betoulle, latitude 45,8271, longitude 1,2594, d'après la Base Adresse Nationale). Ce cercle englobe l'hypercentre (place Winston-Churchill à ~640 m ; la gare des Bénédictins, à ~1,2 km, reste en dehors) ; l'hôtel de ville étant situé au bord sud des boulevards, le cercle déborde toutefois au sud de la Vienne. On prend l'hôtel de ville et non la place Winston-Churchill, où se croisent la plupart des lignes de bus, pour ne pas choisir un centre qui favorise d'avance la thèse ; dans T3, le rayon est aussi testé à 1,5 et 2 km.
 - **T5** « L'offre de bus à Limoges baisse fortement pendant les vacances scolaires. »
   Usage : comparer le nombre de courses les jours de vacances et les jours d'école, du 01/09/2025 au 31/08/2026.
 
@@ -99,7 +100,7 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 ### Couverture
 
 - **Lieu :** tout le réseau de Limoges Métropole, y compris les communes voisines.
-- **Période :** 77 versions publiées entre le 03/10/2024 et le 20/11/2026.
+- **Période :** 205 versions GTFS publiées entre le 02/12/2021 et le 20/11/2026.
 - Chaque version couvre quelques mois de service : la dernière va du 17/11/2026 au 13/06/2027.
 - **Période de T5 vérifiée :** du 01/09/2025 au 31/08/2026, on utilise 13 versions, publiées entre le 27/08/2025 et le 17/08/2026 (pour chaque jour, la dernière publiée avant ce jour). Elles couvrent chaque jour, sans trou. Seul le 1er mai 2026 n'a aucun bus, ce qui correspond à un jour sans service. La version du 02/09/2026 n'a pas de fichier `calendar_dates` et n'est pas utilisée.
 
@@ -123,8 +124,8 @@ Dans tout le projet, « arrêt » veut dire zone d'arrêt : les passages des qua
 
 - Format standard international GTFS : un ZIP de fichiers CSV par version (2,6 Mo compressé, 52 Mo décompressé).
 - La liste des versions est un CSV : chaque ligne donne la date de publication et le lien de téléchargement (colonne `permanent_url`).
-- Les lignes `resource_id` = 82348 sont au format GTFS.
-- Les lignes 82349 contiennent les mêmes données dans un autre format (NeTEx, XML) et ne sont pas utilisées.
+- Le format de chaque version est indiqué dans la colonne `payload` (champ `format` : GTFS ou NeTEx). Seules les versions GTFS sont utilisées ; les versions NeTEx (XML) contiennent les mêmes données.
+- Avant le 03/10/2024, la colonne `resource_id` est vide : le tri se fait sur `payload`, pas sur `resource_id`.
 
 ### Licence
 
@@ -134,14 +135,14 @@ ODbL (Open Database License).
 
 - Ce sont les horaires **prévus** : pas de retards, pas de bus supprimés, pas de nombre de voyageurs.
 - Pour un jour donné, il faut utiliser la dernière version publiée avant ce jour.
-- Les archives ne remontent qu'au 03/10/2024 : on ne peut pas voir les horaires plus anciens. C'est pour ça que T2 ne garde que les ventes à partir d'octobre 2024.
+- Les archives commencent le 02/12/2021 : les horaires de juillet à novembre 2021 manquent.
 
 #### Vérifications faites sur les archives
 
 Le réseau a été restructuré plusieurs fois depuis 2020 (dates dans la fiche S4). En comparant les versions archivées :
 
-- **T5 :** la période du 01/09/2025 au 31/08/2026 commence juste après la dernière restructuration (septembre 2025), donc tout se passe sur le même réseau. En semaine de période scolaire, l'offre reste stable toute l'année (2 109 courses par jour en septembre 2025, 2 128 en mai 2026). Seuls changements : l'ajout de la ligne AERO en mars 2026 et une légère baisse à partir de mi-juin 2026 (2 016 courses par jour). On commence bien le 01/09/2025 : avant, c'était l'ancien réseau (1 938 courses par jour en octobre 2024). On s'arrête au 31/08/2026 : à partir du 01/09/2026, c'est la rentrée 2026-2027.
-- **T2 :** 66 % des ventes DVF de 2021 à 2026 ont eu lieu avant octobre 2024, quand on n'a aucune archive des horaires, et le réseau a été restructuré deux fois pendant cette période (2022, puis 2023-2024). On ne garde donc que les ventes du 01/10/2024 au 30/06/2026. Sur cette période, les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10 : au moins 4 bus par heure dans un sens, de 7 h à 19 h) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau complet, 6 zones d'arrêt sur 529 (octobre 2024) ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (soit 533 zones en novembre 2026). Sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 2 ajoutés (St Pierre, C.H.U. Dupuytren 2).
+- **T5 :** la période du 01/09/2025 au 31/08/2026 commence juste après la dernière restructuration (septembre 2025), donc tout se passe sur le même réseau. En semaine de période scolaire, l'offre reste stable toute l'année (2 109 courses par jour en septembre 2025, 2 128 en mai 2026). Seuls changements : la fin des lignes 14, 21 et 22 en octobre 2025 (49 lignes, puis 46), l'ajout de la ligne AERO en mars 2026 (47 lignes) et une légère baisse à partir de mi-juin 2026 (2 016 courses par jour). On commence bien le 01/09/2025 : avant, c'était l'ancien réseau (1 938 courses par jour en octobre 2024). On s'arrête au 31/08/2026 : à partir du 01/09/2026, c'est la rentrée 2026-2027.
+- **T2 :** 66 % des ventes DVF de 2021 à 2026 ont eu lieu avant octobre 2024, et le réseau a été restructuré deux fois pendant cette période (2022, puis 2023-2024). On ne garde donc que les ventes du 01/10/2024 au 30/06/2026. Sur cette période, les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10 : au moins 4 bus par heure dans un sens, de 7 h à 19 h) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau complet, 6 zones d'arrêt sur 529 (octobre 2024) ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (soit 533 zones en novembre 2026). Sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2).
 
 ### Pourquoi celle-ci
 
@@ -279,4 +280,4 @@ Document public publié par Limoges Métropole, sans licence ouverte explicite. 
 ### Pourquoi celle-ci
 
 - C'est la seule source publique sur la fréquentation du réseau TCL et sur les dates de ses restructurations.
-- Le GTFS (S2) ne donne pas le nombre de voyageurs, et ses archives ne remontent qu'à octobre 2024.
+- Le GTFS (S2) ne donne pas le nombre de voyageurs.

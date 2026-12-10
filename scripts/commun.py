@@ -25,7 +25,9 @@ USER_AGENT = "sae303-dataviz-scripts/1.0"
 # S2 — GTFS du réseau TCL : liste des versions archivées par transport.data.gouv.fr
 URL_HISTORIQUE_GTFS = "https://transport.data.gouv.fr/datasets/211/resources_history_csv"
 FICHIER_HISTORIQUE_GTFS = DOSSIER_S2 / "historique_versions.csv"
-RESSOURCE_GTFS = "82348"  # 82349 = mêmes données au format NeTEx, non utilisé
+# Le format (GTFS ou NeTEx) est lu dans la colonne payload : avant le 03/10/2024,
+# la colonne resource_id est vide, alors que les versions GTFS remontent au 02/12/2021.
+FORMAT_GTFS = "GTFS"
 # Date de téléchargement indiquée dans SOURCES.md : les versions publiées après
 # sont ignorées, pour retrouver toujours les mêmes chiffres.
 DERNIERE_PUBLICATION_GTFS = "2026-12-07"
@@ -48,11 +50,12 @@ def charger_historique():
     Chaque version est un dictionnaire : publication (AAAA-MM-JJ), horodatage, url, fichier.
     """
     import csv
+    import json
 
     versions = []
     with open(FICHIER_HISTORIQUE_GTFS, encoding="utf-8", newline="") as f:
         for ligne in csv.DictReader(f):
-            if ligne["resource_id"] != RESSOURCE_GTFS:
+            if json.loads(ligne["payload"]).get("format") != FORMAT_GTFS:
                 continue
             publication = ligne["inserted_at"][:10]
             if publication > DERNIERE_PUBLICATION_GTFS:

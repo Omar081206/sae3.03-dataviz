@@ -14,12 +14,12 @@ Paquet : **Mobilités et territoire**.
 
 ## Décisions communes
 
-### D-001 — 2026-12-07 15:30 — Classement des thèses par difficulté
+### D-001 — 2026-12-08 14:22 — Classement des thèses par difficulté
 - **Décision :** classer les quatre thèses retenues de la plus difficile à la plus simple : Thèse 2, Thèse 3, Thèse 5, Thèse 1 (justification détaillée ci-dessous).
 - **Alternatives écartées :** suivre l'ordre numérique du sujet (ne reflète pas la complexité réelle) ou classer la thèse 4 (écartée en D-004).
 - **Raison :** hiérarchiser le travail en identifiant les thèses qui demandent un croisement de sources (T2) ou un choix de périmètre (T3) avant les analyses sur une source principale (T5, T1).
 
-### D-002 — 2026-12-07 15:35 — Stack technique transverse
+### D-002 — 2026-12-10 10:08 — Stack technique transverse
 - **Décision :** Python (modules standard : `csv`, `datetime`, `math`, `statistics`) pour les scripts de préparation reproductibles dans `scripts/`, et HTML5 / CSS3 / JavaScript avec D3.js (SVG) pour le récit interactif dans `site/`.
 - **Alternatives écartées :** pandas/Jupyter (dépendances lourdes non nécessaires pour ces volumes) ; bibliothèques de graphiques clés en main comme Chart.js (moins adaptées aux visualisations sur mesure et aux cartes SVG exigées par le sujet).
 - **Raison :** zéro dépendance externe côté préparation (reproductibilité maximale) et contrôle complet sur les graphiques sur mesure, les interactions et l'accessibilité côté site.
@@ -35,11 +35,16 @@ Paquet : **Mobilités et territoire**.
 - **Alternatives écartées :** traiter la thèse en gardant un seul critère, la fréquence des bus. Ce choix serait arbitraire et le résultat connu d'avance.
 - **Raison :** « se valoir » est flou. Les critères qui comptent le plus pour un usager (ponctualité par ligne, fréquentation exploitable en données ouvertes) font défaut : aucune donnée de ponctualité par ligne n'est publiée, et les rapports PDF de la STCLM (ajoutés ensuite en S4) ne donnent qu'une fréquentation annuelle par ligne fiable pour 2024 (2025 étant inexploitable). Avec les seuls horaires GTFS, la thèse serait vraie d'avance et ferait doublon avec la thèse 3.
 
-### D-005 — 2026-12-08 14:07 — Ajout de la source S4 (rapports annuels STCLM)
+### D-005 — 2026-12-10 10:08 — Ajout de la source S4 (rapports annuels STCLM)
 - **Décision :** ajouter S4 (rapports annuels du délégataire STCLM 2022, 2023 et 2025, publiés en PDF par Limoges Métropole) comme source de contexte pour T2 et T5. Détail dans [SOURCES.md](../SOURCES.md).
-- **Alternatives écartées :** se contenter du GTFS seul (ne donne ni la fréquentation par ligne ni les dates des restructurations antérieures à octobre 2024).
+- **Alternatives écartées :** se contenter du GTFS seul (ne donne ni la fréquentation par ligne ni les dates officielles des restructurations).
 - **Raison :** S4 permet de dater les phases 2, 3 et 4 de restructuration du réseau (justifiant la période retenue pour T2 et la stabilité du réseau sur T5) et de vérifier sur 2024 que les lignes les plus fréquentes sont aussi les plus fréquentées.
 
+
+### D-006 — 2026-12-10 10:45 — Nettoyage des ventes DVF (T1, T2)
+- **Décision :** garder les mutations de nature « Vente » qui contiennent exactement une ligne Maison ou Appartement, aucun local commercial, et un prix et une surface renseignés : 9 575 ventes. Pas de dédoublonnage des lignes répétées, pas de seuil sur le prix au m² : on résume avec la médiane.
+- **Alternatives écartées :** garder les ventes avec un local commercial (134 ventes dont le prix au m² serait faux) ; dédoublonner les maisons répétées sur plusieurs parcelles (9 760 ventes, script plus complexe, médianes quasi identiques) ; écarter les prix extrêmes (P1-P99), inutile avec la médiane.
+- **Raison :** règles simples à vérifier, et un prix au m² juste pour chaque vente gardée. Médiane 2021-S2 → 2026-S1 : 1 714 → 1 545 €/m², proche des autres variantes (−9,9 % contre −10,1 % et −10,4 %).
 
 ### Classement des thèses par difficulté (du plus au moins dur)
 

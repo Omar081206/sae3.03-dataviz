@@ -7,7 +7,7 @@ Statut : traitée
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
 - **Espace :** les ventes de logements dans la commune de Limoges (code 87085). Les arrêts pris en compte sont tous ceux du réseau TCL, y compris dans les communes voisines, pour les logements situés au bord de Limoges.
-- **Temps :** ventes du 01/10/2024 au 30/06/2026 (21 mois), la seule période où les archives des horaires de bus existent (S2). Réseau de bus de novembre 2026, sur un jour ordinaire de semaine en période scolaire.
+- **Temps :** ventes du 01/10/2024 au 30/06/2026 (21 mois), la période où les 7 lignes fréquentes ne changent pas (S2). Réseau de bus de novembre 2026, sur un jour ordinaire de semaine en période scolaire.
 - **Ligne fréquente :** une ligne qui passe au moins 4 fois par heure dans un sens (un bus toutes les 15 minutes ou moins) entre 7 h et 19 h, en semaine de période scolaire.
 - **Proche :** à moins de 300 m à vol d'oiseau d'un arrêt de ligne fréquente, soit environ 4 minutes à pied.
 - **Comparaison :** prix médian au m² des logements proches d'une ligne fréquente contre celui des autres logements, maisons et appartements confondus, et à distance égale du centre-ville (anneaux de 1 km autour de l'hôtel de ville). Comparer à distance égale du centre évite de confondre l'effet du bus avec l'effet du centre, où passent la plupart des lignes fréquentes.
@@ -19,10 +19,10 @@ Statut : traitée
 
 ## 2. Données retenues et justification
 
-- **S1, DVF géolocalisées** : prix, surface et position GPS de chaque vente. On garde les 3 284 ventes d'un seul logement faites sur la période, moins les 6 sans coordonnées.
+- **S1, DVF géolocalisées** : prix, surface et position GPS de chaque vente. On garde les 3 251 ventes d'un seul logement faites sur la période, moins les 5 sans coordonnées.
 - **S2, GTFS du réseau TCL** : position des arrêts et horaires, pour repérer les lignes fréquentes.
 - **S4, rapports de l'exploitant** : la fréquentation par ligne en 2024 sert à vérifier que les lignes avec le plus de bus sont aussi les plus utilisées.
-- **Réseau qui change pendant la période des ventes :** les archives des horaires ne remontent qu'à octobre 2024. Pour les ventes plus anciennes (66 % des ventes de 2021 à 2026), on ne pourrait pas savoir quelles lignes étaient fréquentes, et le réseau a été restructuré en 2022 et en 2023-2024 (S4) : ces ventes sont écartées. Sur la période retenue, il y a une restructuration (septembre 2025), mais les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau, 6 zones d'arrêt sur 529 ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (533 zones en novembre 2026) ; sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 2 ajoutés (St Pierre, C.H.U. Dupuytren 2) (S2). On utilise le réseau actuel et on écarte les ventes situées près de ces quelques arrêts modifiés.
+- **Réseau qui change pendant la période des ventes :** les archives des horaires remontent à décembre 2021, mais le réseau a été restructuré en 2022 et en 2023-2024 (S4). Pour les ventes plus anciennes (66 % des ventes de 2021 à 2026), il faudrait comparer les ventes à plusieurs réseaux différents : ces ventes sont écartées. Sur la période retenue, il y a une restructuration (septembre 2025), mais les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau, 6 zones d'arrêt sur 529 ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (533 zones en novembre 2026) ; sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2) (S2). On utilise le réseau actuel et on écarte les ventes situées près de ces quelques arrêts modifiés.
 
 ## 3. Visualisations envisagées et choix retenu
 
@@ -70,3 +70,8 @@ Statut : traitée
 - **Décision :** ne garder que les ventes du 01/10/2024 au 30/06/2026 (3 284 ventes d'un seul logement), au lieu de toutes les ventes de 2021 à 2026 (remplace la période de T2-002).
 - **Alternatives écartées :** garder 2021-2026 avec le réseau de novembre 2026 (pour 66 % des ventes, on appliquerait un réseau de bus de 2 à 5 ans plus tard, sans pouvoir le vérifier, et après deux restructurations) ; garder 2021-2026 et refaire le calcul sur la sous-période pour comparer (plus long, et le résultat sur 2021-2024 resterait invérifiable) ; seulement les ventes depuis septembre 2025 (trop peu de ventes, voir T2-002).
 - **Raison :** c'est la seule période où l'on peut vérifier le réseau de bus au moment des ventes. Les 7 lignes fréquentes y sont identiques d'un bout à l'autre, et 3 284 ventes suffisent pour des médianes par anneau (le découpage par type de logement évoqué en T2-002 ayant été abandonné en T2-003 ; le biais possible de composition maisons/appartements sera signalé en limite).
+
+### T2-005 — 2026-12-10 10:45 — Correction de T2-004 : archives et nombre de ventes
+- **Décision :** garder la période du 01/10/2024 au 30/06/2026, avec 3 251 ventes (nettoyage de D-006). La raison de T2-004 est corrigée : les archives des horaires remontent au 02/12/2021, pas à octobre 2024.
+- **Alternatives écartées :** remonter à décembre 2021 en comparant chaque vente au réseau de sa date (trois réseaux différents, avec deux restructurations, dans une même comparaison).
+- **Raison :** depuis octobre 2024, les 7 lignes fréquentes sont les mêmes : toutes les ventes sont comparées au même réseau.
