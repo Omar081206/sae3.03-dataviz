@@ -10,11 +10,11 @@ Statut : traitée
 - **Temps :** ventes du 01/10/2024 au 30/06/2026 (21 mois), la période où les 7 lignes fréquentes ne changent pas (S2). Réseau de bus de novembre 2026, sur un jour ordinaire de semaine en période scolaire.
 - **Ligne fréquente :** une ligne qui passe au moins 4 fois par heure dans un sens (un bus toutes les 15 minutes ou moins) entre 7 h et 19 h, en semaine de période scolaire.
 - **Proche :** à moins de 300 m à vol d'oiseau d'un arrêt de ligne fréquente, soit environ 4 minutes à pied.
-- **Comparaison :** prix médian au m² des logements proches d'une ligne fréquente contre celui des autres logements, maisons et appartements confondus, et à distance égale du centre-ville (anneaux de 1 km autour de l'hôtel de ville). Comparer à distance égale du centre évite de confondre l'effet du bus avec l'effet du centre, où passent la plupart des lignes fréquentes.
-- **Critère pour trancher :**
-  - Confirmée si les logements proches sont plus chers d'au moins 5 % dans la plupart des anneaux.
-  - Nuancée si c'est le cas seulement dans une partie des anneaux.
-  - Réfutée si l'écart est inférieur à 5 % ou va dans l'autre sens.
+- **Comparaison :** prix médian au m² des logements proches d'une ligne fréquente contre celui des autres logements, maisons et appartements confondus, et à distance égale du centre-ville (4 anneaux autour de l'hôtel de ville : 0-1 km, 1-2 km, 2-3 km, plus de 3 km). Regrouper au-delà de 3 km évite un anneau 4-5 km avec trop peu de ventes proches (5 ventes seulement). Comparer à distance égale du centre évite de confondre l'effet du bus avec l'effet du centre, où passent la plupart des lignes fréquentes.
+- **Critère pour trancher** (sur les 4 anneaux, chacun devant compter au moins 15 ventes par groupe) :
+  - Confirmée si les logements proches sont plus chers d'au moins 5 % dans au moins 3 des 4 anneaux, sans écart inverse d'au moins 5 % dans le dernier.
+  - Nuancée si c'est le cas dans 1 ou 2 anneaux, ou dans 3 anneaux avec un écart inverse d'au moins 5 % dans le dernier.
+  - Réfutée si aucun anneau n'atteint +5 % en faveur des logements proches.
 - Même si l'écart existe, il montrera un lien et pas une cause : un quartier peut être cher pour d'autres raisons que le bus.
 
 ## 2. Données retenues et justification
@@ -22,7 +22,7 @@ Statut : traitée
 - **S1, DVF géolocalisées** : prix, surface et position GPS de chaque vente. On garde les 3 251 ventes d'un seul logement faites sur la période, moins les 5 sans coordonnées.
 - **S2, GTFS du réseau TCL** : position des arrêts et horaires, pour repérer les lignes fréquentes.
 - **S4, rapports de l'exploitant** : la fréquentation par ligne en 2024 sert à vérifier que les lignes avec le plus de bus sont aussi les plus utilisées.
-- **Réseau qui change pendant la période des ventes :** les archives des horaires remontent à décembre 2021, mais le réseau a été restructuré en 2022 et en 2023-2024 (S4). Pour les ventes plus anciennes (66 % des ventes de 2021 à 2026), il faudrait comparer les ventes à plusieurs réseaux différents : ces ventes sont écartées. Sur la période retenue, il y a une restructuration (septembre 2025), mais les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau, 6 zones d'arrêt sur 529 ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (533 zones en novembre 2026) ; sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2) (S2). On utilise le réseau actuel et on écarte les ventes situées près de ces quelques arrêts modifiés.
+- **Réseau qui change pendant la période des ventes :** les archives des horaires remontent à décembre 2021, mais le réseau a été restructuré en 2022 et en 2023-2024 (S4). Pour les ventes plus anciennes (66 % des ventes de 2021 à 2026), il faudrait comparer les ventes à plusieurs réseaux différents : ces ventes sont écartées. Sur la période retenue, il y a une restructuration (septembre 2025), mais les 7 lignes fréquentes (1, 2, 4, 5, 6, 8 et 10) sont les mêmes en octobre 2024, en septembre 2025 et en novembre 2026. À l'échelle du réseau, 6 zones d'arrêt sur 529 ont disparu, 1 a bougé de plus de 100 m et 10 ont été créées (533 zones en novembre 2026) ; sur les 7 lignes fréquentes uniquement, seuls 3 arrêts ont été perdus (C.H.U. Dupuytren, Laboratoire Départemental, Campus Marcland) et 1 ajouté (C.H.U. Dupuytren 2) (S2). On utilise le réseau actuel et on écarte uniquement les ventes situées à moins de 300 m de ces 4 arrêts modifiés des lignes fréquentes.
 
 ## 3. Visualisations envisagées et choix retenu
 
@@ -75,3 +75,8 @@ Statut : traitée
 - **Décision :** garder la période du 01/10/2024 au 30/06/2026, avec 3 251 ventes (nettoyage de D-006). La raison de T2-004 est corrigée : les archives des horaires remontent au 02/12/2021, pas à octobre 2024.
 - **Alternatives écartées :** remonter à décembre 2021 en comparant chaque vente au réseau de sa date (trois réseaux différents, avec deux restructurations, dans une même comparaison).
 - **Raison :** depuis octobre 2024, les 7 lignes fréquentes sont les mêmes : toutes les ventes sont comparées au même réseau.
+
+### T2-006 — 2026-12-10 10:49 — Anneaux fixes, seuils chiffrés et arrêts modifiés à écarter
+- **Décision :** fixer 4 anneaux autour de l'hôtel de ville (0-1 km, 1-2 km, 2-3 km, plus de 3 km) avec un minimum de 15 ventes par groupe, chiffrer le critère de verdict sur ces 4 anneaux (confirmée ≥ 3/4 sans écart inverse ≥ 5 %, nuancée 1-2/4 ou 3/4 avec écart inverse, réfutée 0/4), et préciser qu'on écarte uniquement les ventes à moins de 300 m des 4 arrêts modifiés sur les 7 lignes fréquentes (3 perdus, 1 ajouté).
+- **Alternatives écartées :** découper par tranches de 1 km jusqu'à 5 km et plus (l'anneau 4-5 km n'a que 5 ventes proches, trop peu pour une médiane fiable) ; laisser « la plupart des anneaux » sans chiffre ; écarter les 7 arrêts modifiés de tout le réseau (dont 3 hors lignes fréquentes, sans effet sur la distance aux lignes fréquentes).
+- **Raison :** chaque anneau garde un effectif suffisant (au moins 19 ventes par groupe), les trois verdicts forment une partition sans ambiguïté comme pour T1 et T5, et le filtre sur les arrêts modifiés est exactement aligné sur les 7 lignes fréquentes.

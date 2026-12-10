@@ -100,6 +100,9 @@ class VersionGTFS:
         self.zip = zipfile.ZipFile(version["fichier"])
         self.fichiers = self.zip.namelist()
 
+    def close(self):
+        self.zip.close()
+
     def table(self, nom):
         if nom not in self.fichiers:
             return []
@@ -159,6 +162,20 @@ class VersionGTFS:
                       if all(compte[h] >= 4 for h in range(7, 19))}
         return sorted(frequentes, key=lambda x: (len(x), x))
 
+    def zones_des_lignes(self, jour, lignes):
+        """Zones d'arrêt desservies par les lignes données ce jour (dict stop_id -> nom)."""
+        noms = {r["route_id"]: r["route_short_name"] for r in self.table("routes.txt")}
+        courses = {t["trip_id"] for t in self.courses_du_jour(jour) if noms[t["route_id"]] in lignes}
+        arrets = {a["stop_id"]: a for a in self.table("stops.txt")}
+        zones = {}
+        for s in self.table("stop_times.txt"):
+            if s["trip_id"] in courses:
+                arret = arrets[s["stop_id"]]
+                zone_id = arret.get("parent_station") or arret["stop_id"]
+                if zone_id in arrets:
+                    zones[zone_id] = arrets[zone_id]["stop_name"]
+        return zones
+
 
 def distance_m(a, b):
     """Distance à vol d'oiseau (formule de haversine), en mètres."""
@@ -176,22 +193,21 @@ def verifier_s2():
     verifier("première publication", versions[0]["publication"], "2021-12-02")
     verifier("dernière publication", versions[-1]["publication"], "2026-11-20")
 
-    # Dernière version
-    derniere = VersionGTFS(versions[-1])
-    arrets = derniere.table("stops.txt")
-    calendrier = derniere.table("calendar.txt")
-    verifier("dernière version : tables", len(derniere.fichiers), 8)
-    verifier("dernière version : lignes", len(derniere.table("routes.txt")), 47)
-    verifier("dernière version : lignes de la table stops", len(arrets), 1649)
-    verifier("dernière version : zones d'arrêt", sum(a["location_type"] == "1" for a in arrets), 533)
-    verifier("dernière version : quais", sum(a["location_type"] == "0" for a in arrets), 1116)
-    verifier("dernière version : courses", len(derniere.table("trips.txt")), 12452)
-    verifier("dernière version : passages", len(derniere.table("stop_times.txt")), 314775)
-    verifier("dernière version : validité",
-             f"{min(c['start_date'] for c in calendrier)} → {max(c['end_date'] for c in calendrier)}",
-             "20261117 → 20270613")
+    jours_t5 = jours_entre(DEBUT_T5, FIN_T5)
+    requises = {versions[-1]["fichier"]: versions[-1]}
+    for jour in jours_t5 + list(JOURS_VERIFIES):
+        v = version_pour_jour(versions, jour)
+        if v:
+            requises[v["fichier"]] = v
+    for v in versions:
+        if v["publication"] == "2026-09-02":
+            requises[v["fichier"]] = v
+    manquantes = [p.name for p in sorted(requises) if not p.exists()]
+    if manquantes:
+        verifier("archives GTFS présentes (lancer 02_telecharger_gtfs.py)", False, True)
+        info("archives manquantes", f"{len(manquantes)} ({', '.join(manquantes[:3])}…)")
+        return
 
-    # T5 : une version par jour, chaque jour couvert
     ouvertes = {}
 
     def ouvrir(version):
@@ -199,49 +215,74 @@ def verifier_s2():
             ouvertes[version["publication"]] = VersionGTFS(version)
         return ouvertes[version["publication"]]
 
-    jours_t5 = jours_entre(DEBUT_T5, FIN_T5)
-    utilisees = sorted({version_pour_jour(versions, j)["publication"] for j in jours_t5})
-    verifier("T5 : versions utilisées", len(utilisees), 13)
-    verifier("T5 : première et dernière version utilisées",
-             f"{utilisees[0]} → {utilisees[-1]}", "2025-08-27 → 2026-08-17")
-    hors_validite, sans_bus = [], []
-    for jour in jours_t5:
-        gtfs = ouvrir(version_pour_jour(versions, jour))
-        if not gtfs.couvre(jour):
-            hors_validite.append(jour)
-        if not gtfs.courses_du_jour(jour):
-            sans_bus.append(jour)
-    verifier("T5 : jours hors de la validité de leur version", hors_validite, [])
-    verifier("T5 : jours sans aucun bus", sans_bus, ["2026-05-01"])
-    septembre_2026 = [v for v in versions if v["publication"] == "2026-09-02"]
-    if septembre_2026:
-        verifier("version du 02/09/2026 sans calendar_dates",
-                 "calendar_dates.txt" not in VersionGTFS(septembre_2026[0]).fichiers, True)
+    try:
+        # Dernière version
+        derniere = ouvrir(versions[-1])
+        arrets = derniere.table("stops.txt")
+        calendrier = derniere.table("calendar.txt")
+        verifier("dernière version : tables", len(derniere.fichiers), 8)
+        verifier("dernière version : lignes", len(derniere.table("routes.txt")), 47)
+        verifier("dernière version : lignes de la table stops", len(arrets), 1649)
+        verifier("dernière version : zones d'arrêt", sum(a["location_type"] == "1" for a in arrets), 533)
+        verifier("dernière version : quais", sum(a["location_type"] == "0" for a in arrets), 1116)
+        verifier("dernière version : courses", len(derniere.table("trips.txt")), 12452)
+        verifier("dernière version : passages", len(derniere.table("stop_times.txt")), 314775)
+        verifier("dernière version : validité",
+                 f"{min(c['start_date'] for c in calendrier)} → {max(c['end_date'] for c in calendrier)}",
+                 "20261117 → 20270613")
 
-    # Courses par jour et lignes fréquentes, aux jours vérifiés
-    attendu_courses = {"2024-10-15": 1938, "2025-09-16": 2109, "2026-05-12": 2128, "2026-06-16": 2016}
-    for jour, raison in JOURS_VERIFIES.items():
-        gtfs = ouvrir(version_pour_jour(versions, jour))
-        nb = len(gtfs.courses_du_jour(jour))
-        libelle = f"courses le {jour} (version du {gtfs.publication}) — {raison}"
-        if jour in attendu_courses:
-            verifier(libelle, nb, attendu_courses[jour])
-        else:
-            info(libelle, nb)
-    frequentes = ["1", "2", "4", "5", "6", "8", "10"]
-    for jour in ("2024-10-15", "2025-09-16", "2026-11-24"):
-        gtfs = ouvrir(version_pour_jour(versions, jour))
-        verifier(f"lignes fréquentes le {jour}", gtfs.lignes_frequentes(jour), frequentes)
+        # T5 : une version par jour, chaque jour couvert
+        utilisees = sorted({version_pour_jour(versions, j)["publication"] for j in jours_t5})
+        verifier("T5 : versions utilisées", len(utilisees), 13)
+        verifier("T5 : première et dernière version utilisées",
+                 f"{utilisees[0]} → {utilisees[-1]}", "2025-08-27 → 2026-08-17")
+        hors_validite, sans_bus = [], []
+        for jour in jours_t5:
+            gtfs = ouvrir(version_pour_jour(versions, jour))
+            if not gtfs.couvre(jour):
+                hors_validite.append(jour)
+            if not gtfs.courses_du_jour(jour):
+                sans_bus.append(jour)
+        verifier("T5 : jours hors de la validité de leur version", hors_validite, [])
+        verifier("T5 : jours sans aucun bus", sans_bus, ["2026-05-01"])
+        septembre_2026 = [v for v in versions if v["publication"] == "2026-09-02"]
+        if septembre_2026:
+            verifier("version du 02/09/2026 sans calendar_dates",
+                     "calendar_dates.txt" not in ouvrir(septembre_2026[0]).fichiers, True)
 
-    # Zones d'arrêt : octobre 2024 contre novembre 2026
-    avant = {a["stop_id"]: a for a in ouvrir(version_pour_jour(versions, "2024-10-15")).table("stops.txt")
-             if a["location_type"] == "1"}
-    apres = {a["stop_id"]: a for a in arrets if a["location_type"] == "1"}
-    verifier("zones d'arrêt en octobre 2024", len(avant), 529)
-    verifier("zones disparues depuis octobre 2024", sum(z not in apres for z in avant), 6)
-    verifier("zones déplacées de plus de 100 m",
-             sum(z in apres and distance_m(avant[z], apres[z]) > 100 for z in avant), 1)
-    verifier("zones créées", sum(z not in avant for z in apres), 10)
+        # Courses par jour et lignes fréquentes, aux jours vérifiés
+        attendu_courses = {"2024-10-15": 1938, "2025-09-16": 2109, "2026-05-12": 2128, "2026-06-16": 2016}
+        for jour, raison in JOURS_VERIFIES.items():
+            gtfs = ouvrir(version_pour_jour(versions, jour))
+            nb = len(gtfs.courses_du_jour(jour))
+            libelle = f"courses le {jour} (version du {gtfs.publication}) — {raison}"
+            if jour in attendu_courses:
+                verifier(libelle, nb, attendu_courses[jour])
+            else:
+                info(libelle, nb)
+        frequentes = ["1", "2", "4", "5", "6", "8", "10"]
+        for jour in ("2024-10-15", "2025-09-16", "2026-11-24"):
+            gtfs = ouvrir(version_pour_jour(versions, jour))
+            verifier(f"lignes fréquentes le {jour}", gtfs.lignes_frequentes(jour), frequentes)
+
+        # Zones d'arrêt : octobre 2024 contre novembre 2026 (réseau complet et 7 lignes fréquentes)
+        octobre_2024 = ouvrir(version_pour_jour(versions, "2024-10-15"))
+        avant = {a["stop_id"]: a for a in octobre_2024.table("stops.txt") if a["location_type"] == "1"}
+        apres = {a["stop_id"]: a for a in arrets if a["location_type"] == "1"}
+        verifier("zones d'arrêt en octobre 2024", len(avant), 529)
+        verifier("zones disparues depuis octobre 2024", sum(z not in apres for z in avant), 6)
+        verifier("zones déplacées de plus de 100 m",
+                 sum(z in apres and distance_m(avant[z], apres[z]) > 100 for z in avant), 1)
+        verifier("zones créées", sum(z not in avant for z in apres), 10)
+
+        freq_set = set(frequentes)
+        z_freq_avant = octobre_2024.zones_des_lignes("2024-10-15", freq_set)
+        z_freq_apres = derniere.zones_des_lignes("2026-11-24", freq_set)
+        verifier("7 lignes fréquentes : zones perdues", sum(z not in z_freq_apres for z in z_freq_avant), 3)
+        verifier("7 lignes fréquentes : zones ajoutées", sum(z not in z_freq_avant for z in z_freq_apres), 1)
+    finally:
+        for gtfs in ouvertes.values():
+            gtfs.close()
 
 
 # ---------------------------------------------------------------- S3 — calendrier
