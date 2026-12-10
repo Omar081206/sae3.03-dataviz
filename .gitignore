@@ -26,9 +26,12 @@ venv/
 .env.*
 !.env.example
 
-# Données brutes volumineuses : documenter le téléchargement dans SOURCES.md
+# Données brutes volumineuses : téléchargées par les scripts de scripts/ (voir scripts/README.md)
 data/raw/**/*.zip
 data/raw/**/*.parquet
+data/raw/**/*.csv.gz
+data/raw/**/*.pdf
+data/raw/**/*.part
 data/raw/large/
 
 # Builds
