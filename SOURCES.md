@@ -329,11 +329,10 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « INSEE, indi
 
 ### Limites repérées
 
-- C'est un indice national : il n'existe pas d'indice des prix à la consommation pour Limoges.
-- Depuis janvier 2026, la base 2025 remplace la base 2015, arrêtée en décembre 2025. L'INSEE a recalculé toute la série en base 2025 : une seule série couvre toute la période.
+- Aucune limite gênante pour T1 : la série couvre les 132 mois de S1, sans trou.
 
 ### Pourquoi celle-ci
 
 - C'est la mesure officielle de l'inflation en France, publiée chaque mois.
 - La série hors tabac est celle qui sert en France à revaloriser les contrats (pensions alimentaires, rentes).
-- Alternatives écartées : l'indice des prix harmonisé (IPCH), fait pour comparer les pays européens ; l'indice du coût de la construction, qui suit le prix de construire et non la valeur de l'euro ; la série en base 2015, arrêtée en décembre 2025.
+- Alternatives écartées : l'indice des prix harmonisé (IPCH), fait pour comparer les pays européens ; l'indice du coût de la construction, qui suit le prix de construire et non la valeur de l'euro.
