@@ -46,6 +46,11 @@ Paquet : **Mobilités et territoire**.
 - **Alternatives écartées :** garder les ventes avec un local commercial (134 ventes dont le prix au m² serait faux) ; dédoublonner les maisons répétées sur plusieurs parcelles (9 760 ventes, script plus complexe, médianes quasi identiques) ; écarter les prix extrêmes (P1-P99), inutile avec la médiane.
 - **Raison :** règles simples à vérifier, et un prix au m² juste pour chaque vente gardée. Médiane 2021-S2 → 2026-S1 : 1 714 → 1 545 €/m², proche des autres variantes (−9,9 %, contre −10,1 % en gardant les ventes avec un local commercial et −10,4 % en dédoublonnant).
 
+### D-007 — 2026-12-11 18:50 — Ajout de la source S5 (indice des prix à la consommation, INSEE)
+- **Décision :** ajouter S5, l'indice des prix à la consommation de l'INSEE (base 2025, hors tabac, un indice par mois), pour corriger l'inflation dans T1. Détail dans [SOURCES.md](../SOURCES.md) et en T1-009.
+- **Alternatives écartées :** rester en euros courants (sur 11 ans, les prix à la consommation ont augmenté de 22 %, ce qui fausse la comparaison) ; l'indice des prix harmonisé (IPCH), fait pour comparer les pays européens.
+- **Raison :** c'est la mesure officielle de l'inflation en France, publiée chaque mois par un organisme public, et la seule source en plus dont T1 a besoin.
+
 ### Classement des thèses par difficulté (du plus au moins dur)
 
 - [Thèse 2](these-2.md) : À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher.

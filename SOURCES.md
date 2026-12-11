@@ -1,6 +1,6 @@
 # Fiches sources
 
-Quatre sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont gratuites et téléchargeables sans clé d'accès. S1, S2 et S3 sont des données brutes ; S4 est un rapport en PDF qui sert de contexte.
+Cinq sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes sont gratuites et téléchargeables sans clé d'accès. S1, S2, S3 et S5 sont des données brutes ; S4 est un rapport en PDF qui sert de contexte.
 
 | Code | Source | Producteur | Thèses |
 |---|---|---|---|
@@ -8,6 +8,7 @@ Quatre sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes so
 | S2 | Horaires théoriques du réseau de bus TCL (GTFS) | Nouvelle-Aquitaine Mobilités | T2, T3, T5 |
 | S3 | Calendrier scolaire de Limoges | Ministère de l'Éducation nationale | T5 |
 | S4 | Rapports annuels de l'exploitant du réseau TCL | STCLM, publiés par Limoges Métropole | T2, T5 (contexte) |
+| S5 | Indice des prix à la consommation | INSEE | T1 |
 
 ---
 
@@ -16,7 +17,7 @@ Quatre sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes so
 ### Thèse(s) concernée(s)
 
 - **T1** « Les prix des logements baissent à Limoges. »
-  Usage : évolution du prix au m² des logements vendus.
+  Usage : évolution du prix au m² des logements vendus, corrigé de l'inflation avec S5.
 - **T2** « À Limoges, un logement proche d'une ligne de bus fréquente se vend plus cher. »
   Usage : prix au m² selon la distance aux arrêts des lignes fréquentes (S2), grâce aux coordonnées de chaque vente. Seulement les ventes du 01/10/2024 au 30/06/2026, la période où les lignes fréquentes ne changent pas (voir S2).
 
@@ -285,3 +286,54 @@ Document public publié par Limoges Métropole, sans licence ouverte explicite. 
 
 - C'est la seule source publique sur la fréquentation du réseau TCL et sur les dates de ses restructurations.
 - Le GTFS (S2) ne donne pas le nombre de voyageurs.
+
+---
+
+## S5 — Indice des prix à la consommation (INSEE)
+
+### Thèse(s) concernée(s)
+
+- **T1** « Les prix des logements baissent à Limoges. »
+  Usage : corriger l'inflation, pour exprimer tous les prix de vente de juillet 2015 à juin 2026 en euros de juin 2026.
+
+### Producteur et lien
+
+- **Producteur :** Institut national de la statistique et des études économiques (INSEE).
+- **Lien :** <https://www.insee.fr/fr/statistiques/serie/011814056>
+- **Lien de téléchargement :** <https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011814056>
+- **Version :** base 2025, téléchargée le 11/12/2026.
+
+### Couverture
+
+- **Lieu :** France entière, ensemble des ménages.
+- **Période :** un indice par mois depuis janvier 1996. On utilise les 132 mois de juillet 2015 à juin 2026, ceux des ventes de S1.
+- De juillet 2015 à juin 2026, l'indice passe de 83,49 à 102,09 : les prix à la consommation ont augmenté de 22 %.
+
+### Granularité
+
+Un indice par mois, base 100 en moyenne sur 2025. Le fichier donne plusieurs informations par mois. Nous en utilisons 2 :
+
+| Champ | Contenu |
+|---|---|
+| `TIME_PERIOD` | Mois (AAAA-MM) |
+| `OBS_VALUE` | Valeur de l'indice |
+
+### Format et accès
+
+- Un fichier XML (format SDMX, 43 Ko), téléchargeable sans clé d'accès depuis la Banque de données macroéconomiques de l'INSEE.
+- Le script garde les 132 mois utiles dans un CSV de 2 colonnes (`mois`, `indice`).
+
+### Licence
+
+Licence Ouverte 2.0 : réutilisation libre, à condition de citer « INSEE, indice des prix à la consommation, base 2025 ».
+
+### Limites repérées
+
+- C'est un indice national : il n'existe pas d'indice des prix à la consommation pour Limoges.
+- Depuis janvier 2026, la base 2025 remplace la base 2015, arrêtée en décembre 2025. L'INSEE a recalculé toute la série en base 2025 : une seule série couvre toute la période.
+
+### Pourquoi celle-ci
+
+- C'est la mesure officielle de l'inflation en France, publiée chaque mois.
+- La série hors tabac est celle qui sert en France à revaloriser les contrats (pensions alimentaires, rentes).
+- Alternatives écartées : l'indice des prix harmonisé (IPCH), fait pour comparer les pays européens ; l'indice du coût de la construction, qui suit le prix de construire et non la valeur de l'euro ; la série en base 2015, arrêtée en décembre 2025.
