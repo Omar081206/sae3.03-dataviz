@@ -11,7 +11,7 @@ Python 3.10 ou plus récent, avec seulement la bibliothèque standard : rien à 
 Les thèses sont traitées l'une après l'autre, après le feu vert de chaque revue : chaque thèse a son dossier.
 
 - `commun.py` : chemins de `data/raw/`, fonction de téléchargement, règle de choix de la version GTFS pour un jour, jours vérifiés. Partagé par tous les scripts.
-- `these-1/` : thèse 1 (S1 seulement).
+- `these-1/` : thèse 1 (S1 et S5).
 - `autres-theses/` : téléchargement de S2, S3 et S4 et vérification des chiffres des thèses 2, 3 et 5. Ces scripts seront rangés dans le dossier de chaque thèse avant sa revue.
 
 ## Thèse 1
@@ -21,13 +21,15 @@ Les thèses sont traitées l'une après l'autre, après le feu vert de chaque re
 | `these-1/01_telecharger_dvf.py` | S1 — DVF géolocalisées, livraison du 20/10/2026 : écrit `data/raw/s1_dvf/dvf_87085_<période>.csv`, les lignes de Limoges, 6 fichiers (2021-s2 à 2026-s1) | plusieurs minutes |
 | `these-1/02_verifier_donnees.py` | Recalcule les chiffres de la fiche S1 et du journal de la thèse 1 (nettoyage, médianes, volumes), avec [OK] ou [ÉCART] | quelques secondes |
 | `these-1/03_telecharger_archives_dvf.py` | S1 — anciennes livraisons DVF (juillet 2015 à juin 2021), copies de l'Internet Archive : écrit `data/raw/s1_dvf/archives/dvf_brut_87085_<période>_<livraison>.txt`, les lignes de Limoges, 10 fichiers | 10 à 30 minutes |
-| `these-1/04_courbe_mensuelle.py` | Médiane du prix au m² par mois et sur 12 mois glissants, avec sa marge d'incertitude, maisons et appartements, de juillet 2015 à juin 2026 : écrit `data/processed/these-1-prix-mensuels.csv` | environ 1 minute |
+| `these-1/04_telecharger_inflation.py` | S5 — indice des prix à la consommation de l'INSEE, un indice par mois de juillet 2015 à juin 2026 : écrit `data/raw/s5_inflation/ipc_insee_011814056.csv` | quelques secondes |
+| `these-1/05_courbe_mensuelle.py` | Médiane du prix au m² en euros de juin 2026 (corrigé de l'inflation), par mois et sur 12 mois glissants, avec sa marge d'incertitude, maisons et appartements, de juillet 2015 à juin 2026 : écrit `data/processed/these-1-prix-mensuels.csv` | environ 1 minute |
 
 ```
 python scripts/these-1/01_telecharger_dvf.py
 python scripts/these-1/02_verifier_donnees.py
 python scripts/these-1/03_telecharger_archives_dvf.py
-python scripts/these-1/04_courbe_mensuelle.py
+python scripts/these-1/04_telecharger_inflation.py
+python scripts/these-1/05_courbe_mensuelle.py
 ```
 
 ## Thèses 2, 3 et 5

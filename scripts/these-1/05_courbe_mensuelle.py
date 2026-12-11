@@ -1,22 +1,26 @@
 """Thèse 1 — prépare les données de la courbe des prix, de juillet 2015 à juin 2026.
 
-Sources : livraison d'octobre 2026 (juillet 2021 à juin 2026, 01_telecharger_dvf.py)
-et anciennes livraisons (juillet 2015 à juin 2021, 03_telecharger_archives_dvf.py).
-Le nettoyage est celui de 02_verifier_donnees.py (D-006), appliqué aux deux.
+Sources : livraison d'octobre 2026 (juillet 2021 à juin 2026, 01_telecharger_dvf.py),
+anciennes livraisons (juillet 2015 à juin 2021, 03_telecharger_archives_dvf.py)
+et indice des prix de l'INSEE (04_telecharger_inflation.py).
+Le nettoyage est celui de 02_verifier_donnees.py (D-006), appliqué aux deux livraisons.
+
+Chaque prix au m² est exprimé en euros de juin 2026 : il est multiplié par l'indice
+des prix de juin 2026 divisé par l'indice du mois de la vente.
 
 Dans les anciennes livraisons (format d'origine de la DGFiP), une vente n'a pas
 d'identifiant : ses lignes se suivent et partagent la date, la nature et le prix.
 Appliquée à la livraison d'octobre 2026, cette règle retrouve exactement les mêmes
 ventes retenues que l'identifiant d'Etalab (2 185 ventes en 2022).
 
-Pour chaque mois et chaque type de logement (maison, appartement) :
+Pour chaque mois et chaque type de logement (maison, appartement), en euros de juin 2026 :
 - le nombre de ventes et le prix médian au m² du mois ;
 - le prix médian au m² des 12 derniers mois (médiane glissante) ;
 - la marge d'incertitude de cette médiane (intervalle à 95 %, par rééchantillonnage).
 
 Sortie : data/processed/these-1-prix-mensuels.csv
 
-Usage : python scripts/these-1/04_courbe_mensuelle.py
+Usage : python scripts/these-1/05_courbe_mensuelle.py
 """
 
 import collections
@@ -28,13 +32,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from commun import DOSSIER_S1, RACINE  # noqa: E402
+from commun import DOSSIER_S1, DOSSIER_S5, RACINE  # noqa: E402
 
 LOCAL_COMMERCIAL = "Local industriel. commercial ou assimilé"
 LOGEMENTS = ("Maison", "Appartement")
 FENETRE = 12        # mois dans la médiane glissante
 TIRAGES = 1000      # rééchantillonnages pour la marge d'incertitude
 SORTIE = RACINE / "data" / "processed" / "these-1-prix-mensuels.csv"
+INFLATION = DOSSIER_S5 / "ipc_insee_011814056.csv"
+MOIS_REFERENCE = "2026-06"  # les prix sont exprimés en euros de ce mois
 
 # Semestres pris dans chaque ancienne livraison : fichier, premier mois, mois de fin (exclu)
 ARCHIVES = [
@@ -104,6 +110,14 @@ def ventes_octobre_2026():
     return retenues
 
 
+def euros_de_reference(ventes):
+    """Corrige l'inflation : exprime chaque prix au m² en euros de MOIS_REFERENCE."""
+    with open(INFLATION, encoding="utf-8", newline="") as f:
+        indices = {l["mois"]: float(l["indice"]) for l in csv.DictReader(f)}
+    reference = indices[MOIS_REFERENCE]
+    return [(m, type_local, prix * reference / indices[m]) for m, type_local, prix in ventes]
+
+
 def marge(prix, hasard):
     medianes = sorted(statistics.median(hasard.choices(prix, k=len(prix))) for _ in range(TIRAGES))
     return medianes[int(0.025 * TIRAGES)], medianes[int(0.975 * TIRAGES) - 1]
@@ -114,7 +128,7 @@ def main():
     print(f"{len(anciennes)} ventes de juillet 2015 à juin 2021 (anciennes livraisons)")
     print(f"{len(recentes)} ventes de juillet 2021 à juin 2026 (livraison d'octobre 2026)")
     par_mois = collections.defaultdict(list)
-    for m, type_local, prix in anciennes + recentes:
+    for m, type_local, prix in euros_de_reference(anciennes + recentes):
         par_mois[(m, type_local)].append(prix)
     mois = sorted({m for m, _ in par_mois})
     hasard = random.Random(2026)
