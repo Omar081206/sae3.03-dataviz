@@ -11,7 +11,7 @@ publiée avant ce jour) :
 - celles des jours qui servent aux vérifications de SOURCES.md (voir commun.py).
 Avec --toutes : les 205 versions (environ 2,6 Mo chacune).
 
-Usage : python scripts/02_telecharger_gtfs.py [--toutes] [--ecraser]
+Usage : python scripts/sources/02_telecharger_gtfs.py [--toutes] [--ecraser]
 """
 
 import sys

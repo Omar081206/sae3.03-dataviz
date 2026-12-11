@@ -3,7 +3,7 @@
 Export CSV (séparateur ;) limité à Limoges, toutes les années scolaires disponibles.
 Résultat : data/raw/s3_calendrier/calendrier_scolaire_limoges.csv
 
-Usage : python scripts/03_telecharger_calendrier.py [--ecraser]
+Usage : python scripts/sources/03_telecharger_calendrier.py [--ecraser]
 """
 
 import sys
