@@ -62,4 +62,4 @@ La thèse 3 vient ensuite parce qu'il faut décider ce qu'est le « centre-ville
 
 La thèse 5 pose une question claire : y a-t-il moins de bus pendant les vacances ? La difficulté est de comparer des jours comparables, par exemple des jours de semaine en période scolaire et pendant les vacances, sans jours fériés, sur une période d'un an fixée à l'avance (du 01/09/2025 au 31/08/2026).
 
-La thèse 1 est la plus simple. Elle n'utilise qu'une source (DVF) et un calcul : le prix médian au m² par semestre. Il faut quand même faire attention au choix de la période, au mélange de maisons et d'appartements qui varie d'un semestre à l'autre, et à l'inflation.
+La thèse 1 est la plus simple. Elle n'utilise qu'une source (DVF) et un calcul : le prix médian au m² des 12 derniers mois, recalculé chaque mois. Il faut quand même faire attention au choix de la période, au mélange de maisons et d'appartements qui varie d'une période à l'autre, et à l'inflation.

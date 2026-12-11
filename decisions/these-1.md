@@ -7,23 +7,24 @@ Statut : traitée
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
 - **Espace :** la commune de Limoges (code 87085), sans les communes voisines (Panazol, Feytiat…) : la thèse parle de Limoges, pas de Limoges Métropole.
-- **Temps :** toutes les ventes disponibles, du 01/07/2021 au 30/06/2026, découpées par semestre (10 semestres).
-  - Pas avant juillet 2021 : la livraison DVF d'octobre 2026 couvre 5 ans glissants. On n'y ajoute pas l'ancienne livraison d'avril 2026, car chaque livraison corrige les précédentes : mélanger deux livraisons fausserait les chiffres.
+- **Temps :** toutes les ventes de juillet 2015 à juin 2026, soit 11 ans, mois par mois (132 mois).
+  - De juillet 2021 à juin 2026 : livraison DVF d'octobre 2026.
+  - De juillet 2015 à juin 2021 : anciennes livraisons DVF, retirées de data.gouv.fr mais conservées par l'Internet Archive (voir T1-008). Chaque semestre vient de la livraison la plus récente qui le contient et que l'on peut encore télécharger.
+  - Pas avant juillet 2015 : aucune livraison conservée ne remonte plus loin.
   - Pas après juin 2026 : les ventes sont publiées 4 à 10 mois après l'acte.
 - **Ce qu'on mesure :** le prix médian au m² des logements vendus, séparément pour les maisons et pour les appartements.
   - Au m² et non le prix total, pour comparer un studio de 25 m² et une maison de 120 m².
-  - Maisons et appartements séparés : une maison se vend 22 % plus cher au m² qu'un appartement (médianes de 1 928 et 1 574 €/m²), et la part des maisons varie de 25 % à 30 % selon le semestre. Mélangés, le prix global bougerait selon la part de maisons vendues, sans que les prix changent.
-- **Critère pour trancher :** on compare les 12 derniers mois (juillet 2025 à juin 2026) aux 12 mois d'avant (juillet 2024 à juin 2025). Douze mois contre douze évitent l'effet des saisons et doublent le nombre de ventes par rapport à un semestre. Seuil : 3 %.
-  - Confirmée si le prix médian au m² baisse d'au moins 3 % pour les maisons et pour les appartements.
-  - Nuancée si un seul des deux types baisse d'au moins 3 %, ou si aucun ne baisse d'au moins 3 % mais que les deux restent au moins 3 % en dessous de leur pic.
-  - Réfutée dans tous les autres cas : aucun type ne baisse d'au moins 3 %, et au moins un des deux est à moins de 3 % de son pic.
-  - Le pic est le prix médian semestriel le plus haut de la période, pour chaque type. On le compare au prix médian des 12 derniers mois.
+  - Maisons et appartements séparés : une maison se vend 22 % plus cher au m² qu'un appartement (médianes de 1 928 et 1 574 €/m² de 2021 à 2026), et la part des maisons varie de 25 % à 30 % selon le semestre. Mélangés, le prix global bougerait selon la part de maisons vendues, sans que les prix changent.
+- **Comment on tranche :** il n'y a pas de seuil chiffré (voir T1-006). Les consignes demandent un verdict (confirmée, réfutée ou nuancée) démontré par les visualisations : c'est la courbe qui sert d'argument. On la lit en trois questions :
+  1. Les prix des 12 derniers mois sont-ils plus bas que ceux d'avant ?
+  2. Cette baisse est-elle plus grande que la marge d'incertitude de la médiane (les bandes de la courbe se séparent-elles) ?
+  3. Que montre la période longue : la baisse efface-t-elle la hausse d'avant ou seulement une partie ?
 - Les prix sont en euros courants, sans correction de l'inflation : la thèse parle des prix tels qu'ils sont payés, et corriger l'inflation demanderait une autre source.
 
 ## 2. Données retenues et justification
 
-- **S1, DVF géolocalisées** (voir [SOURCES.md](../SOURCES.md)) : c'est la seule source qui donne toutes les ventes avec leur prix et leur surface à l'échelle de Limoges. Les indices des notaires et de l'INSEE ne donnent ni le détail par vente ni de chiffre pour Limoges seule.
-- **Nettoyage (D-006) :** 34 599 lignes, soit 13 455 actes (un acte occupe une ligne par bien : un appartement et sa cave font 2 lignes). On écarte :
+- **S1, DVF** (voir [SOURCES.md](../SOURCES.md)) : c'est la seule source qui donne toutes les ventes avec leur prix et leur surface à l'échelle de Limoges. Les indices des notaires et de l'INSEE ne donnent ni le détail par vente ni de chiffre pour Limoges seule.
+- **Nettoyage (D-006), livraison d'octobre 2026 :** 34 599 lignes, soit 13 455 actes (un acte occupe une ligne par bien : un appartement et sa cave font 2 lignes). On écarte :
 
 | Actes écartés | Nombre | Raison |
 |---|---|---|
@@ -33,30 +34,35 @@ Statut : traitée
 | Avec plusieurs logements, dont 162 maisons qui apparaissent sur plusieurs lignes | 780 | Un seul prix pour plusieurs logements |
 | Sans prix ou sans surface | 2 | Pas de prix au m² |
 
-- Il reste **9 575 ventes**. Les autres variantes donnent la même tendance : de 2021-S2 à 2026-S1, la médiane passe de 1 714 à 1 545 €/m² (−9,9 %), contre −10,1 % en gardant les 134 ventes avec commerce et −10,2 % en récupérant les 162 maisons sur plusieurs lignes (−10,4 % avec les deux).
-- **Médiane et non moyenne :** 28 ventes sont sous 100 €/m² (jusqu'à 0,01 €/m²) et 10 au-dessus de 5 000 €/m². La moyenne (1 719 €/m²) en dépend ; la médiane (1 667 €/m²) ne bouge pas si on les retire. Aucun filtre sur les prix n'est donc nécessaire.
-- **Limites assumées :** pas de correction de l'inflation ; rien sur l'état, l'étage ou l'étiquette énergie des biens ; 5 ans seulement ; on mesure le marché des ventes ordinaires d'un seul logement (sans VEFA ni ventes groupées).
+- Il reste **9 575 ventes** de juillet 2021 à juin 2026. Les autres variantes donnent la même tendance : de 2021-S2 à 2026-S1, la médiane passe de 1 714 à 1 545 €/m² (−9,9 %), contre −10,1 % en gardant les 134 ventes avec commerce et −10,2 % en récupérant les 162 maisons sur plusieurs lignes (−10,4 % avec les deux).
+- **Anciennes livraisons :** même nettoyage, **11 289 ventes** de juillet 2015 à juin 2021. Au total, **20 864 ventes** sur 11 ans.
+- **Nombre de ventes par mois :** en moyenne 111 appartements (de 46 à 173) et 47 maisons (de 18 à 77). La médiane d'un seul mois repose donc sur peu de ventes, surtout pour les maisons, et saute d'un mois à l'autre (par exemple 1 688 €/m² en février 2024 puis 2 104 €/m² en juillet 2024). C'est pourquoi la courbe montre la médiane des 12 derniers mois, qui repose sur 450 à 710 maisons et 1 020 à 1 620 appartements.
+- **Médiane et non moyenne :** sur 11 ans, 57 ventes sont sous 100 €/m² (jusqu'à 0,01 €/m²) et 18 au-dessus de 5 000 €/m². La moyenne en dépend, la médiane très peu : elle est le prix du logement « du milieu ». Aucun filtre sur les prix n'est donc nécessaire. La moyenne sur 12 mois donne la même tendance (maisons −14,5 % depuis le pic, appartements −10,9 %), un peu plus haut.
+- **Marge d'incertitude :** pour chaque point de la médiane sur 12 mois, on tire 1 000 fois au hasard, avec remise, autant de ventes qu'il y en a, et on garde 95 % des médianes obtenues. La bande montre de combien la médiane pourrait bouger par simple hasard des ventes.
+- **Limites assumées :** pas de correction de l'inflation ; rien sur l'état, l'étage ou l'étiquette énergie des biens ; on mesure le marché des ventes ordinaires d'un seul logement (sans VEFA ni ventes groupées) ; les livraisons de 2015 à 2021 sont des copies de l'Internet Archive, pas les fichiers servis aujourd'hui par data.gouv.fr.
 
 ## 3. Visualisations envisagées et choix retenu
 
 | Visualisation | Pour | Contre |
 |---|---|---|
-| Courbe du prix médian au m² par semestre, une ligne pour les maisons et une pour les appartements | Montre directement l'évolution, sépare les deux types | Ne montre pas combien de ventes il y a derrière chaque point |
-| Barres du prix par année | Simple | 2021 et 2026 ne comptent qu'un semestre, les années ne seraient pas comparables |
+| Courbe du prix médian au m² par semestre | Simple, chaque point repose sur beaucoup de ventes | 22 points sur 11 ans : trop peu pour voir quand la tendance change |
+| Médiane de chaque mois seule | Le plus de détail | Les points sautent de ±10 % d'un mois à l'autre pour les maisons : le bruit cache la tendance |
+| Médiane des 12 derniers mois, recalculée chaque mois, avec une bande d'incertitude | Un point par mois, courbe lisible, pas d'effet des saisons, la bande montre si une baisse dépasse le hasard | Le point d'un mois résume les 12 mois précédents : un changement apparaît progressivement |
+| Barres du prix par année | Simple | Ne montre pas le moment du retournement |
 | Carte des prix par quartier | Montre où sont les prix | Ne montre pas l'évolution dans le temps, qui est la question |
 
-**Choix retenu :** la courbe par semestre, avec en dessous le nombre de ventes de chaque semestre en petites barres, pour montrer sur combien de ventes repose chaque point (de 1 180 ventes au 2e semestre 2021 à 752 au 1er semestre 2024). L'axe des prix part de 0, pour ne pas grossir une petite variation. Interaction : passer de « maisons et appartements » (les deux courbes) à « maisons », « appartements » ou « ensemble » pour voir que le mélange des deux change la courbe.
+**Choix retenu :** la médiane des 12 derniers mois, mois par mois, de juillet 2015 à juin 2026, une ligne pour les maisons et une pour les appartements, avec la bande d'incertitude à 95 %. Une ligne verticale marque juillet 2021, où l'on passe des anciennes livraisons à celle d'octobre 2026. L'axe des prix part de 0, pour ne pas grossir une petite variation. Interaction : afficher maisons, appartements ou les deux, et survoler un mois pour lire sa médiane et sa marge d'incertitude.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
-- **Verdict pressenti :** nuancée. On s'attend à une hausse en 2021-2022, quand les crédits étaient bon marché, puis à une baisse ou une stagnation à partir de 2023 avec la hausse des taux d'intérêt, sans baisse nette sur la dernière année.
+- **Verdict pressenti :** nuancée. On s'attend à une hausse jusqu'en 2022, quand les crédits étaient bon marché, puis à une baisse avec la hausse des taux d'intérêt, sans revenir aux prix d'avant 2020.
 - **Confiance :** moyenne. On connaît la tendance nationale, pas celle de Limoges.
-- **Ce qui ferait changer d'avis :** une baisse d'au moins 3 % des deux types sur la dernière année (thèse confirmée), ou une absence de baisse récente avec au moins un type restant à moins de 3 % de son pic (thèse réfutée).
+- **Ce qui ferait changer d'avis :** des prix des 12 derniers mois revenus au niveau d'avant 2020 ou plus bas, avec des bandes séparées (thèse confirmée sans réserve) ; des prix des 12 derniers mois dans la bande de leur plus haut niveau (thèse réfutée).
 
 ## 5. Choix techniques (stack, librairies, justification)
 
-- **Préparation des données :** script Python avec les modules standard (`csv`, `statistics`) : rien à installer, et le calcul se limite à filtrer les ventes et à calculer des médianes. Les scripts de la thèse sont dans `scripts/these-1/`.
-- **Visualisation :** D3.js, pour construire la courbe sur mesure et l'interaction maisons / appartements / ensemble.
+- **Préparation des données :** scripts Python avec les modules standard (`csv`, `statistics`, `random`) : rien à installer, et le calcul se limite à filtrer les ventes, calculer des médianes et tirer des ventes au hasard pour la marge. Les scripts de la thèse sont dans `scripts/these-1/`.
+- **Visualisation :** D3.js, pour construire la courbe sur mesure, la bande d'incertitude, le survol et le choix maisons / appartements.
 
 ## 6. Après exécution : pronostic vs résultats
 
@@ -88,3 +94,18 @@ Statut : traitée
 - **Décision :** le seuil passe de 2 % à 3 %, pour la baisse sur un an et pour l'écart au pic.
 - **Alternatives écartées :** 2 % (avec environ 500 maisons vendues par an, la médiane annuelle des maisons peut bouger de 2 à 3 % par simple hasard) ; 5 % ou 10 % (on raterait une baisse réelle de 3 à 4 % en un an, déjà importante pour l'immobilier).
 - **Raison :** 3 % correspond à ce que le hasard peut faire bouger la médiane annuelle des maisons (de 2,3 à 3,1 % selon l'année), tout en captant une vraie baisse : environ 50 €/m² sur une médiane de 1 667 €/m².
+
+### T1-006 — 2026-12-11 15:30 — Abandon du seuil et de la règle de verdict
+- **Décision :** retirer le seuil de 3 % et la règle automatique de T1-002 à T1-005. Le verdict (confirmée, réfutée ou nuancée) est argumenté à partir de la courbe : sens et ampleur de la baisse, bandes d'incertitude séparées ou non, comparaison avec la période d'avant.
+- **Alternatives écartées :** garder le seuil de 3 % (un chiffre fixé à l'avance décide à la place du graphique, et un résultat à 2,9 % ou 3,1 % changerait le verdict sans rien changer à la réalité) ; un autre seuil (même défaut).
+- **Raison :** les consignes demandent un récit de données où chaque visualisation est une pièce à conviction et où le verdict est justifié ; elles n'exigent aucun seuil. La bande d'incertitude remplace le seuil : elle montre directement si un écart dépasse ce que le hasard peut produire.
+
+### T1-007 — 2026-12-11 15:35 — Courbe mois par mois et médiane sur 12 mois
+- **Décision :** passer de la courbe par semestre à une courbe mensuelle : médiane des 12 derniers mois recalculée chaque mois, avec une bande d'incertitude à 95 %.
+- **Alternatives écartées :** garder les semestres (trop peu de points pour voir quand les prix se retournent) ; la médiane de chaque mois seule (47 maisons par mois en moyenne, le bruit cache la tendance) ; une médiane sur 6 mois (deux fois moins de ventes, et toutes les saisons n'y sont pas) ; la moyenne sur 12 mois (même tendance, mais tirée par les ventes extrêmes).
+- **Raison :** 12 mois contiennent toutes les saisons et assez de ventes (au moins 450 maisons) pour une médiane stable, et un point par mois montre précisément le moment où la tendance change.
+
+### T1-008 — 2026-12-11 15:40 — Période étendue à juillet 2015 grâce aux anciennes livraisons
+- **Décision :** compléter la livraison d'octobre 2026 avec les anciennes livraisons DVF de la DGFiP, pour couvrir juillet 2015 à juin 2021. Chaque semestre vient de la livraison la plus récente qui le contient et dont l'Internet Archive conserve une copie. Les ventes sont regroupées comme dans la livraison d'Etalab (lignes qui se suivent avec la même date, la même nature et le même prix) puis nettoyées comme en D-006.
+- **Alternatives écartées :** rester sur 5 ans (on ne voit que la baisse, pas la hausse qui la précède : c'est le piège de la « période choisie avec soin » cité par les consignes) ; mélanger plusieurs livraisons pour une même période (une vente pourrait être comptée deux fois, les identifiants changent d'une livraison à l'autre) ; les indices des notaires (pas de détail par vente, pas de chiffre pour Limoges seule).
+- **Raison :** vérifié sur les périodes que deux livraisons ont en commun : 2022 donne les mêmes 2 185 ventes et les mêmes médianes dans les livraisons d'avril et d'octobre 2026, comme 2021-S2, 2020-S2 et 2019-S2 d'une livraison à l'autre. Notre regroupement des lignes retrouve exactement les ventes retenues avec l'identifiant d'Etalab sur 2022. La courbe ne fait pas de saut en juillet 2021, au changement de livraison.
