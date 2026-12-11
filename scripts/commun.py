@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 # Racine du dépôt (le dossier qui contient scripts/)
-RACINE = Path(__file__).resolve().parent.parent.parent
+RACINE = Path(__file__).resolve().parent.parent
 RAW = RACINE / "data" / "raw"
 
 DOSSIER_S1 = RAW / "s1_dvf"

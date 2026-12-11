@@ -4,7 +4,7 @@ Trois PDF publiés par Limoges Métropole (5 à 11 Mo chacun). Les chiffres util
 sont recopiés à la main depuis les pages citées dans SOURCES.md (fiche S4).
 Résultat : data/raw/s4_rapports/rapport_stclm_<année>.pdf
 
-Usage : python scripts/sources/04_telecharger_rapports.py [--ecraser]
+Usage : python scripts/04_telecharger_rapports.py [--ecraser]
 """
 
 import sys

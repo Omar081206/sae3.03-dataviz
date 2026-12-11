@@ -4,7 +4,7 @@
 est celui de SOURCES.md, [ÉCART] sinon (avec la valeur attendue entre parenthèses).
 Le script s'arrête avec un code d'erreur s'il trouve au moins un écart.
 
-Usage : python scripts/sources/05_verifier_sources.py [--these 1|2|3|5] [--source s1|s2|s3|s4]
+Usage : python scripts/05_verifier_sources.py
 """
 
 import collections
@@ -334,45 +334,11 @@ def verifier_s4():
         info(f"rapport {annee} : taille", f"{taille:.1f} Mo")
 
 
-SOURCES_PAR_THESE = {
-    "1": ["s1"],
-    "2": ["s1", "s2", "s4"],
-    "3": ["s2"],
-    "5": ["s2", "s3", "s4"],
-}
-
-VERIFICATEURS = {
-    "s1": verifier_s1,
-    "s2": verifier_s2,
-    "s3": verifier_s3,
-    "s4": verifier_s4,
-}
-
-
-def choisir_sources(argv):
-    """Sélectionne les sources à vérifier selon --these ou --source (toutes par défaut)."""
-    if "--these" in argv:
-        idx = argv.index("--these")
-        if idx + 1 >= len(argv):
-            sys.exit("Usage : --these 1|2|3|5")
-        clef = argv[idx + 1].lower().lstrip("t")
-        if clef not in SOURCES_PAR_THESE:
-            sys.exit(f"Thèse inconnue : {argv[idx + 1]} (attendu : 1, 2, 3 ou 5)")
-        return SOURCES_PAR_THESE[clef]
-    if "--source" in argv:
-        idx = argv.index("--source")
-        if idx + 1 >= len(argv):
-            sys.exit("Usage : --source s1|s2|s3|s4")
-        clef = argv[idx + 1].lower()
-        if clef not in VERIFICATEURS:
-            sys.exit(f"Source inconnue : {argv[idx + 1]} (attendu : s1, s2, s3 ou s4)")
-        return [clef]
-    return ["s1", "s2", "s3", "s4"]
-
-
 def main():
-    for code in choisir_sources(sys.argv[1:]):
-        VERIFICATEURS[code]()
+    verifier_s1()
+    verifier_s2()
+    verifier_s3()
+    verifier_s4()
     print()
     if ECARTS:
         print(f"{len(ECARTS)} écart(s) avec SOURCES.md : " + " ; ".join(ECARTS))
