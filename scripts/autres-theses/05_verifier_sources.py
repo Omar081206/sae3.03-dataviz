@@ -4,7 +4,7 @@
 est celui de SOURCES.md, [ÉCART] sinon (avec la valeur attendue entre parenthèses).
 Le script s'arrête avec un code d'erreur s'il trouve au moins un écart.
 
-Usage : python scripts/05_verifier_sources.py
+Usage : python scripts/autres-theses/05_verifier_sources.py
 """
 
 import collections
@@ -14,8 +14,10 @@ import glob
 import io
 import math
 import sys
+from pathlib import Path
 import zipfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from commun import (
     DEBUT_T5,
     DOSSIER_S1,
@@ -204,7 +206,7 @@ def verifier_s2():
             requises[v["fichier"]] = v
     manquantes = [p.name for p in sorted(requises) if not p.exists()]
     if manquantes:
-        verifier("archives GTFS présentes (lancer 02_telecharger_gtfs.py)", False, True)
+        verifier("archives GTFS présentes (lancer scripts/autres-theses/02_telecharger_gtfs.py)", False, True)
         info("archives manquantes", f"{len(manquantes)} ({', '.join(manquantes[:3])}…)")
         return
 

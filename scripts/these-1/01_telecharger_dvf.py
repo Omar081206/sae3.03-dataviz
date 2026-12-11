@@ -7,14 +7,16 @@ lignes de Limoges (code commune 87085).
 
 Résultat : data/raw/s1_dvf/dvf_87085_<période>.csv (6 fichiers, mêmes 40 colonnes).
 
-Usage : python scripts/01_telecharger_dvf.py [--ecraser]
+Usage : python scripts/these-1/01_telecharger_dvf.py [--ecraser]
 """
 
 import csv
 import gzip
 import io
 import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from commun import DOSSIER_S1, RACINE, ouvrir_url
 
 CODE_COMMUNE = "87085"

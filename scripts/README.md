@@ -6,24 +6,42 @@ Chaque script part des fichiers de `data/raw/` et écrit dans `data/processed/`.
 
 Python 3.10 ou plus récent, avec seulement la bibliothèque standard : rien à installer. Les scripts se lancent depuis la racine du dépôt.
 
-## Téléchargement et vérification des sources
+## Organisation
 
-Ces scripts téléchargent les 4 sources décrites dans [SOURCES.md](../SOURCES.md) dans `data/raw/`, puis recalculent les chiffres cités dans les fiches. À lancer dans cet ordre (01 à 04 sont indépendants, 05 a besoin des quatre) :
+Les thèses sont traitées l'une après l'autre, après le feu vert de chaque revue : chaque thèse a son dossier.
+
+- `commun.py` : chemins de `data/raw/`, fonction de téléchargement, règle de choix de la version GTFS pour un jour, jours vérifiés. Partagé par tous les scripts.
+- `these-1/` : thèse 1 (S1 seulement).
+- `autres-theses/` : téléchargement de S2, S3 et S4 et vérification des chiffres des thèses 2, 3 et 5. Ces scripts seront rangés dans le dossier de chaque thèse avant sa revue.
+
+## Thèse 1
+
+| Script | Ce qu'il fait | Durée |
+|---|---|---|
+| `these-1/01_telecharger_dvf.py` | S1 — DVF géolocalisées, livraison du 20/10/2026 : écrit `data/raw/s1_dvf/dvf_87085_<période>.csv`, les lignes de Limoges, 6 fichiers (2021-s2 à 2026-s1) | plusieurs minutes |
+| `these-1/02_verifier_donnees.py` | Recalcule les chiffres de la fiche S1 et du journal de la thèse 1 (nettoyage, médianes, volumes), avec [OK] ou [ÉCART] | quelques secondes |
+
+```
+python scripts/these-1/01_telecharger_dvf.py
+python scripts/these-1/02_verifier_donnees.py
+```
+
+## Thèses 2, 3 et 5
 
 | Script | Source | Ce qu'il écrit dans `data/raw/` | Durée |
 |---|---|---|---|
-| `01_telecharger_dvf.py` | S1 — DVF géolocalisées, livraison du 20/10/2026 | `s1_dvf/dvf_87085_<période>.csv` : les lignes de Limoges, 6 fichiers (2021-s2 à 2026-s1) | plusieurs minutes |
-| `02_telecharger_gtfs.py` | S2 — GTFS du réseau TCL, archives transport.data.gouv.fr | `s2_gtfs/historique_versions.csv` (liste des versions) et `s2_gtfs/versions/AAAA-MM-JJ.zip` (une archive par version utile) | environ 1 minute |
-| `03_telecharger_calendrier.py` | S3 — Calendrier scolaire de Limoges | `s3_calendrier/calendrier_scolaire_limoges.csv` | quelques secondes |
-| `04_telecharger_rapports.py` | S4 — Rapports annuels STCLM 2022, 2023 et 2025 | `s4_rapports/rapport_stclm_<année>.pdf` | quelques secondes |
-| `05_verifier_sources.py` | Les 4 | Rien : affiche chaque chiffre de SOURCES.md recalculé, avec [OK] ou [ÉCART] | environ 1 minute |
+| `autres-theses/02_telecharger_gtfs.py` | S2 — GTFS du réseau TCL, archives transport.data.gouv.fr | `s2_gtfs/historique_versions.csv` (liste des versions) et `s2_gtfs/versions/AAAA-MM-JJ.zip` (une archive par version utile) | environ 1 minute |
+| `autres-theses/03_telecharger_calendrier.py` | S3 — Calendrier scolaire de Limoges | `s3_calendrier/calendrier_scolaire_limoges.csv` | quelques secondes |
+| `autres-theses/04_telecharger_rapports.py` | S4 — Rapports annuels STCLM 2022, 2023 et 2025 | `s4_rapports/rapport_stclm_<année>.pdf` | quelques secondes |
+| `autres-theses/05_verifier_sources.py` | S1 à S4 | Rien : affiche chaque chiffre de SOURCES.md recalculé, avec [OK] ou [ÉCART] | environ 1 minute |
+
+`05_verifier_sources.py` a besoin des 4 sources, S1 comprise (`these-1/01_telecharger_dvf.py`).
 
 ```
-python scripts/01_telecharger_dvf.py
-python scripts/02_telecharger_gtfs.py
-python scripts/03_telecharger_calendrier.py
-python scripts/04_telecharger_rapports.py
-python scripts/05_verifier_sources.py
+python scripts/autres-theses/02_telecharger_gtfs.py
+python scripts/autres-theses/03_telecharger_calendrier.py
+python scripts/autres-theses/04_telecharger_rapports.py
+python scripts/autres-theses/05_verifier_sources.py
 ```
 
 Un fichier déjà présent n'est pas retéléchargé. L'option `--ecraser` force un nouveau téléchargement.
@@ -38,7 +56,3 @@ Un fichier déjà présent n'est pas retéléchargé. L'option `--ecraser` force
 ### Ce qui est versionné dans Git
 
 Les fichiers lourds (archives GTFS `.zip`, PDF, fichiers `.csv.gz`) sont exclus par `.gitignore` : il suffit de relancer les scripts pour les retrouver. Les petits fichiers bruts sont versionnés, pour garder une trace exacte des données utilisées : l'extrait DVF de Limoges, la liste des versions GTFS et le calendrier scolaire.
-
-### Fichiers
-
-- `commun.py` : chemins de `data/raw/`, fonction de téléchargement, règle de choix de la version GTFS pour un jour, jours vérifiés.

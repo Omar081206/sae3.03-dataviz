@@ -11,11 +11,13 @@ publiée avant ce jour) :
 - celles des jours qui servent aux vérifications de SOURCES.md (voir commun.py).
 Avec --toutes : les 205 versions (environ 2,6 Mo chacune).
 
-Usage : python scripts/02_telecharger_gtfs.py [--toutes] [--ecraser]
+Usage : python scripts/autres-theses/02_telecharger_gtfs.py [--toutes] [--ecraser]
 """
 
 import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from commun import (
     DOSSIER_S2_VERSIONS,
     FICHIER_HISTORIQUE_GTFS,
