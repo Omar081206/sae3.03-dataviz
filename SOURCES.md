@@ -25,11 +25,13 @@ Quatre sources couvrent les quatre thèses traitées (T1, T2, T3, T5). Toutes so
 - **Producteur :** Direction générale des Finances publiques (DGFiP), à partir des actes de vente enregistrés par les notaires. Mise en forme et géolocalisation par Etalab.
 - **Lien :** <https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees>
 - **Version :** 20/10/2026, téléchargée le 07/12/2026.
+- **Anciennes livraisons (T1 seulement) :** fichiers d'origine de la DGFiP (<https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres>), livraisons d'octobre 2020 à avril 2026, retirées de data.gouv.fr et téléchargées le 11/12/2026 depuis leurs copies sur l'Internet Archive (<https://web.archive.org>). Liste des fichiers dans `scripts/these-1/03_telecharger_archives_dvf.py`.
 
 ### Couverture
 
 - **Lieu :** toutes les ventes immobilières de Limoges (code commune 87085).
 - **Période :** du 01/07/2021 au 30/06/2026, soit 5 ans. 2021 et 2026 ne comptent qu'un semestre chacune.
+- **Anciennes livraisons (T1) :** du 01/07/2015 au 30/06/2021, chaque semestre pris dans la livraison la plus récente qui le contient et dont une copie existe.
 
 ### Granularité
 
@@ -55,6 +57,7 @@ Le fichier compte 40 colonnes. Nous en utilisons 9 :
 - Fichiers CSV compressés, un par année (un par semestre pour 2021 et 2026), pour la France entière : on garde les lignes du code commune 87085. Les fichiers par commune du même site viennent d'une ancienne livraison (avril 2026, sans 2026) et ne sont pas utilisés.
 - Limoges sur 5 ans : 34 599 lignes, soit 13 455 mutations (ventes, échanges, adjudications, expropriations).
 - Après nettoyage : 9 575 ventes d'un seul logement (maison ou appartement), sans local commercial, dont 3 251 depuis le 01/10/2024 (période de T2).
+- Anciennes livraisons : fichiers texte de la France entière (séparateur `|`, une année ou un semestre par fichier, sans identifiant de vente ni coordonnées). On garde les lignes de Limoges (département 87, commune 85). Après le même nettoyage : 11 289 ventes de juillet 2015 à juin 2021.
 
 ### Licence
 
@@ -62,8 +65,8 @@ Licence Ouverte 2.0 : réutilisation libre, à condition de citer « DGFiP, Dema
 
 ### Limites repérées
 
-- Pas de données avant juillet 2021 dans la livraison d'octobre 2026 (fenêtre glissante de 5 ans ; les livraisons antérieures, comme l'archive d'avril 2026, couvrent des périodes plus anciennes).
-- La DGFiP publie deux livraisons par an (avril et octobre) qui retraitent rétroactivement l'ensemble des 5 années (actes tardifs et corrections ; `id_mutation` n'est pas stable d'une livraison à l'autre). Tous nos chiffres reposent uniquement sur la livraison d'octobre 2026.
+- Pas de données avant juillet 2021 dans la livraison d'octobre 2026 (fenêtre glissante de 5 ans). Les livraisons antérieures ne sont plus sur data.gouv.fr : pour T1, on utilise leurs copies sur l'Internet Archive, qui ne remontent pas avant juillet 2015.
+- La DGFiP publie deux livraisons par an (avril et octobre) qui retraitent rétroactivement l'ensemble des 5 années (actes tardifs et corrections ; `id_mutation` n'est pas stable d'une livraison à l'autre). Les chiffres de 2021 à 2026 reposent uniquement sur la livraison d'octobre 2026. Avant juillet 2021, chaque semestre vient d'une seule livraison ; sur les périodes communes à deux livraisons (2019-S2, 2020-S2, 2021-S2, 2022), les ventes retenues et les médianes de Limoges sont identiques.
 - Une vente de plusieurs logements n'a qu'un prix global, donc pas de prix au m² par logement : ces ventes sont écartées. Une maison sur plusieurs parcelles apparaît sur plusieurs lignes : sa vente est écartée aussi.
 - Une vente qui contient un local commercial est écartée : son prix inclut le commerce, dont la surface n'est pas comptée.
 - Rien sur l'état du bien, son étage ou son étiquette énergie.
