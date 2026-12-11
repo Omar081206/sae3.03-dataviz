@@ -8,7 +8,7 @@ Statut : traitée
 
 - **Espace :** la commune de Limoges (code 87085), sans les communes voisines.
 - **Temps :** toutes les ventes disponibles, du 01/07/2021 au 30/06/2026, découpées par semestre (10 semestres). Le DVF ne remonte pas avant juillet 2021.
-- **Ce qu'on mesure :** le prix médian au m² des logements vendus, séparément pour les maisons et pour les appartements. On ne mélange pas les deux, car leur part dans les ventes change d'un semestre à l'autre et ferait bouger le prix moyen sans que les prix changent.
+- **Ce qu'on mesure :** le prix médian au m² des logements vendus, séparément pour les maisons et pour les appartements. On ne mélange pas les deux, car leur part dans les ventes change d'un semestre à l'autre et ferait bouger le prix médian global sans que les prix changent.
 - **Critère pour trancher :** on compare les 12 derniers mois (juillet 2025 à juin 2026) aux 12 mois d'avant (seuil de significativité fixé à 2 %).
   - Confirmée si le prix médian au m² baisse d'au moins 2 % pour les maisons et pour les appartements.
   - Nuancée si un seul des deux types baisse d'au moins 2 %, ou si aucun ne baisse d'au moins 2 % mais que les deux restent au moins 2 % en dessous de leur pic.
@@ -19,7 +19,7 @@ Statut : traitée
 ## 2. Données retenues et justification
 
 - **S1, DVF géolocalisées** (voir [SOURCES.md](../SOURCES.md)) : c'est la seule source qui donne toutes les ventes avec leur prix et leur surface à l'échelle de Limoges.
-- On garde les ventes (nature « Vente ») d'un seul logement, maison ou appartement, sans local commercial, avec un prix et une surface renseignés : 9 575 ventes. Les ventes de plusieurs logements n'ont qu'un prix global, on ne peut pas en tirer un prix au m².
+- On garde les ventes (nature « Vente », ce qui écarte notamment les 529 VEFA sur plan, les échanges et les adjudications) d'un seul logement, maison ou appartement, sans local commercial, avec un prix et une surface renseignés : 9 575 ventes. Les ventes de plusieurs logements ou incluant un local commercial n'ont qu'un prix global, on ne peut pas en tirer un prix au m² fiable.
 - On prend la médiane et non la moyenne, pour que quelques ventes très chères ou très bon marché ne faussent pas le résultat.
 
 ## 3. Visualisations envisagées et choix retenu
@@ -30,13 +30,13 @@ Statut : traitée
 | Barres du prix par année | Simple | 2021 et 2026 ne comptent qu'un semestre, les années ne seraient pas comparables |
 | Carte des prix par quartier | Montre où sont les prix | Ne montre pas l'évolution dans le temps, qui est la question |
 
-**Choix retenu :** la courbe par semestre, avec en dessous le nombre de ventes de chaque semestre en petites barres, pour montrer sur combien de ventes repose chaque point. L'axe des prix part de 0. Interaction : passer de « maisons » à « appartements » à « ensemble » pour voir que le mélange des deux change la courbe.
+**Choix retenu :** la courbe par semestre, avec en dessous le nombre de ventes de chaque semestre en petites barres, pour montrer sur combien de ventes repose chaque point. L'axe des prix part de 0. Interaction : passer de « maisons et appartements » (les deux courbes) à « maisons », « appartements » ou « ensemble » pour voir que le mélange des deux change la courbe.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
 - **Verdict pressenti :** nuancée. On s'attend à une hausse en 2021-2022, puis à une baisse ou une stagnation à partir de 2023 avec la hausse des taux d'intérêt, sans baisse nette sur la dernière année.
 - **Confiance :** moyenne. On connaît la tendance nationale, pas celle de Limoges.
-- **Ce qui ferait changer d'avis :** une baisse nette des deux types sur la dernière année (thèse confirmée), ou une hausse continue depuis 2021 (thèse réfutée).
+- **Ce qui ferait changer d'avis :** une baisse d'au moins 2 % des deux types sur la dernière année (thèse confirmée), ou une absence de baisse récente avec au moins un type restant à moins de 2 % de son pic (thèse réfutée).
 
 ## 5. Choix techniques (stack, librairies, justification)
 
