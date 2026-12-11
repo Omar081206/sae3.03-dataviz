@@ -19,11 +19,12 @@ Statut : traitée
   1. Les prix des 12 derniers mois sont-ils plus bas que ceux d'avant ?
   2. Cette baisse est-elle plus grande que la marge d'incertitude de la médiane (les bandes de la courbe se séparent-elles) ?
   3. Que montre la période longue : la baisse efface-t-elle la hausse d'avant ou seulement une partie ?
-- Les prix sont en euros courants, sans correction de l'inflation : la thèse parle des prix tels qu'ils sont payés, et corriger l'inflation demanderait une autre source.
+- **Inflation :** les prix sont corrigés de l'inflation et exprimés en euros de juin 2026, avec l'indice des prix à la consommation de l'INSEE (S5, voir T1-009). Les prix à la consommation ont augmenté de 22 % de juillet 2015 à juin 2026 : sans correction, une partie de la hausse des logements ne serait que la hausse générale des prix.
 
 ## 2. Données retenues et justification
 
 - **S1, DVF** (voir [SOURCES.md](../SOURCES.md)) : c'est la seule source qui donne toutes les ventes avec leur prix et leur surface à l'échelle de Limoges. Les indices des notaires et de l'INSEE ne donnent ni le détail par vente ni de chiffre pour Limoges seule.
+- **S5, indice des prix à la consommation de l'INSEE** (voir [SOURCES.md](../SOURCES.md)) : un indice par mois, pour corriger l'inflation. Chaque prix au m² est multiplié par l'indice de juin 2026, puis divisé par l'indice du mois de la vente.
 - **Nettoyage (D-006), livraison d'octobre 2026 :** 34 599 lignes, soit 13 455 actes (un acte occupe une ligne par bien : un appartement et sa cave font 2 lignes). On écarte :
 
 | Actes écartés | Nombre | Raison |
@@ -36,10 +37,10 @@ Statut : traitée
 
 - Il reste **9 575 ventes** de juillet 2021 à juin 2026. Les autres variantes donnent la même tendance : de 2021-S2 à 2026-S1, la médiane passe de 1 714 à 1 545 €/m² (−9,9 %), contre −10,1 % en gardant les 134 ventes avec commerce et −10,2 % en récupérant les 162 maisons sur plusieurs lignes (−10,4 % avec les deux).
 - **Anciennes livraisons :** même nettoyage, **11 289 ventes** de juillet 2015 à juin 2021. Au total, **20 864 ventes** sur 11 ans.
-- **Nombre de ventes par mois :** en moyenne 111 appartements (de 46 à 173) et 47 maisons (de 18 à 77). La médiane d'un seul mois repose donc sur peu de ventes, surtout pour les maisons, et saute d'un mois à l'autre (par exemple 1 688 €/m² en février 2024 puis 2 104 €/m² en juillet 2024). C'est pourquoi la courbe montre la médiane des 12 derniers mois, qui repose sur 450 à 710 maisons et 1 020 à 1 620 appartements.
-- **Médiane et non moyenne :** sur 11 ans, 57 ventes sont sous 100 €/m² (jusqu'à 0,01 €/m²) et 18 au-dessus de 5 000 €/m². La moyenne en dépend, la médiane très peu : elle est le prix du logement « du milieu ». Aucun filtre sur les prix n'est donc nécessaire. La moyenne sur 12 mois donne la même tendance (maisons −14,5 % depuis le pic, appartements −10,9 %), un peu plus haut.
+- **Nombre de ventes par mois :** en moyenne 111 appartements (de 46 à 173) et 47 maisons (de 18 à 77). La médiane d'un seul mois repose donc sur peu de ventes, surtout pour les maisons, et saute d'un mois à l'autre (par exemple 1 747 €/m² en février 2024 puis 2 156 €/m² en juillet 2024, en euros de juin 2026). C'est pourquoi la courbe montre la médiane des 12 derniers mois, qui repose sur 450 à 710 maisons et 1 020 à 1 620 appartements.
+- **Médiane et non moyenne :** sur 11 ans, 54 ventes sont sous 100 €/m² (jusqu'à 0,01 €/m²) et 33 au-dessus de 5 000 €/m², en euros de juin 2026. La moyenne en dépend, la médiane très peu : elle est le prix du logement « du milieu ». Aucun filtre sur les prix n'est donc nécessaire. La moyenne sur 12 mois donne la même tendance (maisons −21,5 % depuis le pic, appartements −17,3 %), un peu plus haut.
 - **Marge d'incertitude :** pour chaque point de la médiane sur 12 mois, on tire 1 000 fois au hasard, avec remise, autant de ventes qu'il y en a, et on garde 95 % des médianes obtenues. La bande montre de combien la médiane pourrait bouger par simple hasard des ventes.
-- **Limites assumées :** pas de correction de l'inflation ; rien sur l'état, l'étage ou l'étiquette énergie des biens ; on mesure le marché des ventes ordinaires d'un seul logement (sans VEFA ni ventes groupées) ; les livraisons de 2015 à 2021 sont des copies de l'Internet Archive, pas les fichiers servis aujourd'hui par data.gouv.fr.
+- **Limites assumées :** l'inflation est celle de toute la France, pas celle de Limoges ; rien sur l'état, l'étage ou l'étiquette énergie des biens ; on mesure le marché des ventes ordinaires d'un seul logement (sans VEFA ni ventes groupées) ; les livraisons de 2015 à 2021 sont des copies de l'Internet Archive, pas les fichiers servis aujourd'hui par data.gouv.fr.
 
 ## 3. Visualisations envisagées et choix retenu
 
@@ -51,7 +52,7 @@ Statut : traitée
 | Barres du prix par année | Simple | Ne montre pas le moment du retournement |
 | Carte des prix par quartier | Montre où sont les prix | Ne montre pas l'évolution dans le temps, qui est la question |
 
-**Choix retenu :** la médiane des 12 derniers mois, mois par mois, de juillet 2015 à juin 2026, une ligne pour les maisons et une pour les appartements, avec la bande d'incertitude à 95 %. Une ligne verticale marque juillet 2021, où l'on passe des anciennes livraisons à celle d'octobre 2026. L'axe des prix part de 0, pour ne pas grossir une petite variation. Interaction : afficher maisons, appartements ou les deux, et survoler un mois pour lire sa médiane et sa marge d'incertitude.
+**Choix retenu :** la médiane des 12 derniers mois, mois par mois, en euros de juin 2026, de juillet 2015 à juin 2026, une ligne pour les maisons et une pour les appartements, avec la bande d'incertitude à 95 %. Une ligne verticale marque juillet 2021, où l'on passe des anciennes livraisons à celle d'octobre 2026. L'axe des prix part de 0, pour ne pas grossir une petite variation. Interaction : afficher maisons, appartements ou les deux, et survoler un mois pour lire sa médiane et sa marge d'incertitude.
 
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
 
@@ -61,7 +62,7 @@ Statut : traitée
 
 ## 5. Choix techniques (stack, librairies, justification)
 
-- **Préparation des données :** scripts Python avec les modules standard (`csv`, `statistics`, `random`) : rien à installer, et le calcul se limite à filtrer les ventes, calculer des médianes et tirer des ventes au hasard pour la marge. Les scripts de la thèse sont dans `scripts/these-1/`.
+- **Préparation des données :** scripts Python avec les modules standard (`csv`, `statistics`, `random`, `xml`) : rien à installer, et le calcul se limite à filtrer les ventes, corriger l'inflation, calculer des médianes et tirer des ventes au hasard pour la marge. Les scripts de la thèse sont dans `scripts/these-1/`.
 - **Visualisation :** D3.js, pour construire la courbe sur mesure, la bande d'incertitude, le survol et le choix maisons / appartements.
 
 ## 6. Après exécution : pronostic vs résultats
@@ -109,3 +110,8 @@ Statut : traitée
 - **Décision :** compléter la livraison d'octobre 2026 avec les anciennes livraisons DVF de la DGFiP, pour couvrir juillet 2015 à juin 2021. Chaque semestre vient de la livraison la plus récente qui le contient et dont l'Internet Archive conserve une copie. Les ventes sont regroupées comme dans la livraison d'Etalab (lignes qui se suivent avec la même date, la même nature et le même prix) puis nettoyées comme en D-006.
 - **Alternatives écartées :** rester sur 5 ans (on ne voit que la baisse, pas la hausse qui la précède : c'est le piège de la « période choisie avec soin » cité par les consignes) ; mélanger plusieurs livraisons pour une même période (une vente pourrait être comptée deux fois, les identifiants changent d'une livraison à l'autre) ; les indices des notaires (pas de détail par vente, pas de chiffre pour Limoges seule).
 - **Raison :** vérifié sur les périodes que deux livraisons ont en commun : 2022 donne les mêmes 2 185 ventes et les mêmes médianes dans les livraisons d'avril et d'octobre 2026, comme 2021-S2, 2020-S2 et 2019-S2 d'une livraison à l'autre. Notre regroupement des lignes retrouve exactement les ventes retenues avec l'identifiant d'Etalab sur 2022. La courbe ne fait pas de saut en juillet 2021, au changement de livraison.
+
+### T1-009 — 2026-12-11 18:50 — Prix corrigés de l'inflation
+- **Décision :** exprimer tous les prix en euros de juin 2026, avec l'indice des prix à la consommation de l'INSEE (S5), et ne montrer que cette courbe.
+- **Alternatives écartées :** garder les euros courants, comme en T1-001 (sur 11 ans, les prix à la consommation ont augmenté de 22 % : la hausse de 2016 à 2022 paraît plus forte qu'elle ne l'est, et la baisse depuis 2022 plus faible) ; montrer les deux courbes avec un bouton pour passer de l'une à l'autre (deux lectures du même graphique, moins lisible) ; corriger avec l'indice du coût de la construction (il suit le prix de construire, pas la valeur de l'euro).
+- **Raison :** sur 11 ans, comparer des euros de 2016 et de 2026 n'a de sens qu'une fois l'inflation retirée. Corrigés, les prix baissent de 22 % pour les maisons et de 18 % pour les appartements depuis leur plus haut niveau de 2022, contre 15 % et 12 % en euros courants. Ils reviennent au niveau de 2016 : les bandes de juin 2016 et de juin 2026 se chevauchent.
